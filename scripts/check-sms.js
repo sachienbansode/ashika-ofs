@@ -44,6 +44,13 @@ async function main() {
     (cfg.sms_header ? ok : bad)('sender header', cfg.sms_header || 'missing');
     (cfg.sms_otp_template_id ? ok : bad)('DLT template id', cfg.sms_otp_template_id || 'missing — the gateway will answer -3');
     (cfg.sms_otp_text ? ok : warn)('DLT template text', cfg.sms_otp_text || 'falling back to the built-in wording');
+    /* Accepted is not delivered, and a bare 10-digit number is the commonest
+       reason for the difference. The setting reads "prepend", but the code it
+       drives does the opposite of what the platform's own comment claims. */
+    (cfg.sms_prepend_91 === false ? warn : ok)('country code',
+      cfg.sms_prepend_91 === false
+        ? 'OFF — a 10-digit number is sent as-is; the gateway accepts it and the operator may drop it'
+        : '91 added to 10-digit numbers');
     if (cfg.sms_otp_text && !/\{otp\}/i.test(cfg.sms_otp_text)) {
       bad('template text has no {otp}', 'the code would never appear in the message');
     }
@@ -54,7 +61,14 @@ async function main() {
     console.log('\nPass a mobile number to send one real test message:  npm run check-sms 9820012345\n');
     return 0;
   }
-  console.log('\nsending to ' + sms.normTo(to) + ' …');
+  /* The number as it will ACTUALLY be sent, which is not the same as the number
+     normTo gives on its own: the platform's "prepend 91" setting decides, and
+     printing the normalised form while sending the bare one is misleading in
+     exactly the place somebody is looking for the reason nothing arrived. */
+  const cfgNow = await sms.config();
+  const dest = sms.normTo(to, cfgNow.sms_prepend_91 === false);
+  console.log('\nsending to ' + dest +
+    (dest.length === 10 ? '  — no country code: "Prepend 91" is OFF in the portal\'s SMS settings' : '') + ' …');
   const r = await sms.sendOtp(to, '000000', { purpose: 'ofs_sms_check', triggeredBy: 'check-sms' });
   if (r.sent) { ok('accepted by ' + (r.gateway || 'provider'), (r.ms || '?') + 'ms · reply: ' + (r.response || '')); return 0; }
   bad('not sent', r.error || r.reason || 'unknown');
