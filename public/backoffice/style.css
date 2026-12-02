@@ -6,8 +6,9 @@ header.top img{height:34px;width:auto;display:block}
 header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--white);
   border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:20;
   box-shadow:var(--shadow-s)}
-.brand{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
-.brand span{color:var(--teal)}
+.brand{font-weight:var(--ash-fw-semibold);font-size:13px;letter-spacing:var(--ash-track-overline);
+  text-transform:uppercase;color:var(--ash-brand-blue)}
+.brand span{color:var(--ash-brand-green)}
 .top .sp{flex:1}
 .clock{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .who{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.3}
@@ -15,19 +16,23 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:va
 
 /* ---------- tabs ---------- */
 nav.tabs{display:flex;gap:4px;padding:14px 20px 0;background:transparent}
-nav.tabs button{border:0;background:transparent;padding:8px 16px;border-radius:9px 9px 0 0;
-  font-size:12.5px;font-weight:600;color:var(--muted);transition:.16s}
-nav.tabs button:hover{color:var(--navy)}
-nav.tabs button.on{background:var(--white);color:var(--navy);box-shadow:0 -2px 8px rgba(27,42,78,.05)}
+nav.tabs button{position:relative;border:0;background:transparent;padding:8px 16px;
+  border-radius:var(--ash-radius-md) var(--ash-radius-md) 0 0;
+  font-size:12.5px;font-weight:var(--ash-fw-medium);color:var(--ash-text-secondary);transition:.16s}
+nav.tabs button:hover{color:var(--ash-brand-blue)}
+nav.tabs button.on{background:var(--ash-surface-card);color:var(--ash-brand-blue);box-shadow:var(--ash-shadow-xs)}
+nav.tabs button.on::after{content:'';position:absolute;left:16px;right:16px;top:0;
+  height:2.5px;border-radius:var(--ash-radius-pill);background:var(--ash-brand-green)}
 
 main{padding:0 20px 48px}
-section.pane{background:var(--white);border:1px solid var(--line);border-radius:0 var(--r) var(--r) var(--r);
+section.pane{background:var(--white);border:1px solid var(--line);border-radius:0 var(--ash-radius-lg) var(--ash-radius-lg) var(--ash-radius-lg);
   padding:18px;box-shadow:var(--shadow-s)}
 
 /* ---------- KPI row ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:#fbfdfe;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
-.kpi .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:600}
+.kpi{background:var(--ash-surface-raised);border:1px solid var(--line);border-radius:var(--ash-radius-md);padding:13px 15px}
+.kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:var(--ash-track-overline);
+  color:var(--ash-text-secondary);font-weight:var(--ash-fw-semibold)}
 .kpi .v{font-size:22px;font-weight:600;font-family:var(--mono);font-variant-numeric:tabular-nums;
   color:var(--navy);margin-top:3px}
 .kpi .s{font-size:11.5px;color:var(--muted)}
@@ -38,7 +43,7 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
 /* ---------- issue cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:13px}
 .cards>*{min-width:0}
-.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px;
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--ash-radius-lg);padding:15px;
   box-shadow:var(--shadow-s);transition:.16s;min-width:0}
 .card select,.card input{max-width:100%}
 .card:hover{border-color:rgba(23,180,185,.45)}
@@ -52,20 +57,21 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
    its column as wide as that option; the grid then outgrows the card and the first
    column is clipped away by the overflow:hidden here. */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;margin-top:12px;
-  background:var(--line-s);border:1px solid var(--line-s);border-radius:10px;overflow:hidden}
-.f{background:#fff;padding:9px 12px;min-width:0}
+  background:var(--line-s);border:1px solid var(--line-s);border-radius:var(--ash-radius-md);overflow:hidden}
+.f{background:var(--ash-surface-card);padding:9px 12px;min-width:0}
 .f input,.f select,.f textarea{width:100%;max-width:100%;min-width:0}
 .f .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:600}
 .f .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;margin-top:2px}
 .f input,.f select{margin-top:4px}
 
-.split{display:flex;height:7px;border-radius:4px;overflow:hidden;background:rgba(36,63,142,.08);margin-top:13px}
+.split{display:flex;height:7px;border-radius:var(--ash-radius-pill);overflow:hidden;
+  background:var(--ash-surface-tint-blue);margin-top:13px}
 .split i{display:block;height:100%}
-.split i.r{background:linear-gradient(90deg,var(--green),#0a9b96)}
-.split i.h{background:linear-gradient(90deg,var(--navy),var(--cyan))}
+.split i.r{background:var(--ash-brand-green)}
+.split i.h{background:var(--ash-brand-blue)}
 .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
 .legend b{font-weight:600;color:var(--ink);font-family:var(--mono)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .dot.r{background:var(--green)} .dot.h{background:var(--navy)}
 /* ------------------------------------------------------------- countdown ----
    Three facts on one strip: which leg is running out, how long is left, and the
@@ -75,84 +81,93 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
    The colour is the urgency, so the card tells you at a glance whether this is a
    thing for next week or a thing for the next ten minutes. */
 .cdn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:12px;
-  padding:9px 12px;border-radius:10px;border:1px solid var(--hair);background:#f7fafc}
+  padding:9px 12px;border-radius:var(--ash-radius-md);border:1px solid var(--hair);background:var(--ash-surface-raised)}
 .cdn .cd-leg{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;
   color:var(--muted);flex:1 1 100%}
 .cdn .cd-val{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--navy);
   font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .cdn .cd-sub{font-size:11px;color:var(--muted)}
 .cdn.soon{background:rgba(217,138,31,.08);border-color:rgba(217,138,31,.3)}
-.cdn.soon .cd-val{color:#96610f}
+.cdn.soon .cd-val{color:var(--ash-text-warning)}
 .cdn.urgent{background:rgba(214,69,80,.08);border-color:rgba(214,69,80,.32)}
 .cdn.urgent .cd-val{color:var(--red)}
-.cdn.over{background:#f1f5f9}
+.cdn.over{background:var(--ash-surface-raised)}
 .cdn.over .cd-val{color:var(--muted);font-size:13px}
 
 /* The desk's own day, which is a different thing from the exchange's window and
    is what actually stops a bid at the cut-off. */
-.cdn-desk{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:11.5px;line-height:1.5}
+.cdn-desk{margin-top:8px;padding:9px 12px;border-radius:var(--ash-radius-md);font-size:11.5px;line-height:1.5}
 .cdn-desk.shut{background:rgba(214,69,80,.07);border:1px solid rgba(214,69,80,.28);
-  color:#8f2b33}
+  color:var(--ash-text-negative)}
 .cd-why{display:block;flex:1 1 100%;margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
 
 /* ---------- controls ---------- */
 .bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
 input[type=text],input[type=number],input[type=datetime-local],input[type=email],select{
-  padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfdfe;
-  font-family:inherit;font-size:13px;color:var(--ink);outline:none;transition:.15s}
-input:focus,select:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(23,180,185,.14)}
+  padding:9px 12px;border:1px solid var(--ash-border-default);border-radius:var(--ash-radius-sm);
+  background:var(--ash-surface-card);font-family:inherit;font-weight:var(--ash-fw-regular);font-size:13px;
+  color:var(--ash-text-strong);outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--ash-focus-ring);background:var(--ash-surface-card);
+  box-shadow:0 0 0 3px rgba(37,182,209,.22)}
 input[type=number],input.m{font-family:var(--mono)}
 
-button.btn{background:linear-gradient(135deg,var(--teal),var(--navy));border:1px solid transparent;color:#fff;
-  padding:9px 16px;border-radius:9px;font-weight:600;font-size:13px;transition:.16s;
-  box-shadow:0 4px 14px rgba(23,180,185,.28)}
-button.btn:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px)}
-button.btn.ghost{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:none}
-button.btn.ghost:not(:disabled):hover{border-color:var(--teal);color:var(--teal);transform:none}
-button.btn.warn{background:#fff;border-color:rgba(214,69,80,.35);color:var(--red);box-shadow:none}
-button.btn.warn:not(:disabled):hover{background:rgba(214,69,80,.06);transform:none}
-button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.mini{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:7px;
-  padding:5px 10px;font-size:11.5px;font-weight:600;transition:.14s}
-button.mini:hover{border-color:var(--teal);color:var(--teal)}
+button.btn{background:var(--ash-action-primary);border:1px solid transparent;color:var(--ash-text-on-brand);
+  padding:9px 18px;border-radius:var(--ash-radius-pill);font-weight:var(--ash-fw-medium);font-size:13px;
+  transition:.16s;box-shadow:var(--ash-shadow-sm)}
+button.btn:not(:disabled):hover{background:var(--ash-action-primary-hover);box-shadow:var(--ash-shadow-md)}
+button.btn:not(:disabled):active{background:var(--ash-action-primary-active)}
+/* The one key action on the view — building the exchange file — is the accent. */
+button.btn.go{background:var(--ash-action-accent);box-shadow:var(--ash-shadow-brand)}
+button.btn.go:not(:disabled):hover{background:var(--ash-action-accent-hover)}
+button.btn.go:not(:disabled):active{background:var(--ash-action-accent-active)}
+button.btn.ghost{background:var(--ash-surface-card);border-color:var(--ash-border-default);
+  color:var(--ash-brand-blue);box-shadow:none}
+button.btn.ghost:not(:disabled):hover{border-color:var(--ash-border-brand);background:var(--ash-surface-subtle);transform:none}
+button.btn.warn{background:var(--ash-surface-card);border-color:rgba(212,69,63,.35);color:var(--ash-signal-negative);box-shadow:none}
+button.btn.warn:not(:disabled):hover{background:var(--ash-surface-tint-negative);transform:none}
+button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button.mini{background:var(--ash-surface-card);border:1px solid var(--ash-border-default);
+  color:var(--ash-text-body);border-radius:var(--ash-radius-pill);
+  padding:5px 12px;font-size:11.5px;font-weight:var(--ash-fw-medium);transition:.14s}
+button.mini:hover{border-color:var(--ash-border-brand);color:var(--ash-brand-blue);background:var(--ash-surface-subtle)}
 
 /* ---------- tables ---------- */
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{text-align:left;font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
-  font-weight:600;background:#fafcfd;border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}
+th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:var(--ash-track-overline);color:var(--ash-text-secondary);
+  font-weight:600;background:var(--ash-surface-raised);border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}
 td{border-bottom:1px solid var(--line-s);padding:10px 12px;vertical-align:middle}
 td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
 th.n{font-family:var(--sans)}
 td.m{font-family:var(--mono);font-size:12px}
-tbody tr:hover{background:#fafcfd}
+tbody tr:hover{background:var(--ash-surface-raised)}
 .empty{color:var(--muted);text-align:center;padding:30px;font-size:12.5px}
 
 /* ---------- chips & statuses ---------- */
-.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--ash-radius-pill);
   font-size:11px;font-weight:600;border:0}
-.chip.open{background:rgba(11,177,131,.13);color:#07845f}
-.chip.soon{background:rgba(217,138,31,.14);color:var(--amber)}
-.chip.closed{background:#eef2f6;color:var(--muted)}
+.chip.open{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
+.chip.soon{background:var(--ash-surface-tint-warning);color:var(--ash-text-warning)}
+.chip.closed{background:var(--ash-surface-muted);color:var(--ash-text-body)}
 .tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 9px;
-  border-radius:999px;background:#eef2f6;color:var(--muted)}
-.tag.ret{background:rgba(11,177,131,.12);color:#07845f}
-.tag.hni{background:rgba(36,63,142,.1);color:var(--navy)}
+  border-radius:var(--ash-radius-pill);background:var(--ash-surface-raised);color:var(--muted)}
+.tag.ret{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
+.tag.hni{background:var(--ash-surface-tint-blue);color:var(--ash-brand-blue)}
 .st{font-size:11px;font-weight:600}
-.st.live{color:#07845f} .st.mod{color:var(--amber)} .st.rej{color:var(--red)}
+.st.live{color:var(--ash-text-positive)} .st.mod{color:var(--amber)} .st.rej{color:var(--red)}
 .st.canc{color:var(--muted);text-decoration:line-through}
 /* The offer closed over this bid: it stands, it is simply not live any more. Grey
    rather than struck through — nothing was withdrawn. */
 .st.done{color:var(--muted)}
 
-.note{font-size:12px;color:var(--muted);background:#f7fbfc;border:1px solid var(--line-s);
-  border-left:3px solid var(--amber);border-radius:9px;padding:11px 14px;margin:12px 0;line-height:1.6}
-.note code{font-family:var(--mono);font-size:11.5px;background:#eef4f7;padding:1px 5px;border-radius:4px}
+.note{font-size:12px;color:var(--muted);background:var(--ash-surface-raised);border:1px solid var(--line-s);
+  border-left:3px solid var(--amber);border-radius:var(--ash-radius-sm);padding:11px 14px;margin:12px 0;line-height:1.6}
+.note code{font-family:var(--mono);font-size:11.5px;background:var(--ash-surface-subtle);padding:1px 5px;border-radius:var(--ash-radius-xs)}
 
 /* ---------- sign-in gate ---------- */
 #gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
   background:var(--paper);padding:24px}
-#gate .box{max-width:460px;background:#fff;border:1px solid var(--line);border-radius:16px;
+#gate .box{max-width:460px;background:var(--ash-surface-card);border:1px solid var(--line);border-radius:var(--ash-radius-lg);
   padding:30px;box-shadow:var(--shadow)}
 #gate h1{font-size:18px;margin:0 0 8px;color:var(--navy)}
 #gate p{color:var(--muted);margin:0 0 18px;line-height:1.6}
@@ -167,19 +182,20 @@ tbody tr:hover{background:#fafcfd}
   border-radius:var(--r);box-shadow:var(--shadow-s)}
 .sync-prog .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;font-size:13px}
 .sync-prog .head span{font-family:var(--mono);color:var(--muted)}
-.sync-prog .track{height:7px;border-radius:99px;background:var(--line-s);overflow:hidden}
+.sync-prog .track{height:7px;border-radius:var(--ash-radius-pill);background:var(--ash-surface-tint-blue);
+  box-shadow:var(--ash-shadow-inset);overflow:hidden}
 .sync-prog .fill{height:100%;width:0;border-radius:99px;transition:width .35s ease;
-  background:linear-gradient(90deg,var(--navy),var(--teal))}
+  background:var(--ash-gradient-sweep);background-size:100% 100%}
 .sync-prog .log{margin-top:12px;max-height:230px;overflow:auto;font-size:12px;line-height:1.65}
 .sync-prog .log div{display:flex;gap:9px;padding:3px 0;border-bottom:1px solid var(--line-s)}
 .sync-prog .log div:last-child{border-bottom:0}
 .sync-prog .log .ex{flex:0 0 42px;font-weight:600;color:var(--navy)}
 .sync-prog .log .ms{flex:1;color:var(--ink)}
 .sync-prog .log .out{flex:0 0 auto;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px}
-.sync-prog .log .out.ok{background:rgba(11,177,131,.13);color:#07845f}
+.sync-prog .log .out.ok{background:rgba(11,177,131,.13);color:var(--ash-text-positive)}
 .sync-prog .log .out.bad{background:rgba(214,69,80,.11);color:var(--red)}
 .sync-prog .log .out.warn{background:rgba(217,138,31,.14);color:var(--amber)}
-.sync-prog .log .out.info{background:#eef2f6;color:var(--muted)}
+.sync-prog .log .out.info{background:var(--ash-surface-raised);color:var(--muted)}
 
 .sync-cards{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sync-card{flex:1 1 240px;padding:14px 16px;background:var(--white);border:1px solid var(--line);
@@ -198,7 +214,7 @@ tbody tr:hover{background:#fafcfd}
 .sync-sched .btn{margin:0}
 td.sm{font-size:11.5px;color:var(--muted);max-width:280px}
 /* ---- expandable detail directly under a table row ---- */
-tr.rowdet > td{padding:0 !important;background:#f7fbfc;border-bottom:1px solid var(--line)}
+tr.rowdet > td{padding:0 !important;background:var(--ash-surface-raised);border-bottom:1px solid var(--line)}
 .rowdet-in{padding:14px 16px}
 .rowdet-in .bar{margin-bottom:12px}
 .rowdet-in .grid2{margin-top:0}
@@ -207,7 +223,7 @@ tr.rowdet > td{padding:0 !important;background:#f7fbfc;border-bottom:1px solid v
 
 /* ---- circular queue ---- */
 .badge{display:inline-block;min-width:17px;padding:1px 5px;margin-left:5px;border-radius:99px;
-  background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:1.5;text-align:center}
+  background:var(--red);color:var(--ash-text-on-brand);font-size:10px;font-weight:700;line-height:1.5;text-align:center}
 .conf{display:inline-block;width:34px;height:5px;border-radius:99px;background:var(--line-s);overflow:hidden;vertical-align:middle}
 .conf i{display:block;height:100%;background:var(--teal)}
 
@@ -225,27 +241,27 @@ tr.rowdet > td{padding:0 !important;background:#f7fbfc;border-bottom:1px solid v
    ========================================================================== */
 
 :root{
-  --hair:rgba(27,42,78,.09);      /* separator inside a surface */
-  --edge:rgba(27,42,78,.13);      /* boundary of a surface      */
-  --tint:rgba(23,180,185,.06);    /* faintest teal wash         */
+  --hair:var(--ash-border-subtle);   /* separator inside a surface */
+  --edge:var(--ash-border-default);  /* boundary of a surface      */
+  --tint:var(--ash-surface-subtle);  /* faintest brand wash        */
   --ctl:38px;                     /* one control height, everywhere */
 }
 
 /* ---------------------------------------------------------------- typography */
-h2.sec{display:flex;align-items:center;gap:11px;font-size:9.5px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:22px 0 11px}
+h2.sec{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:var(--ash-fw-semibold);
+  letter-spacing:var(--ash-track-overline);text-transform:uppercase;color:var(--ash-brand-green);margin:22px 0 11px}
 h2.sec:first-child{margin-top:0}
 h2.sec::after{content:'';flex:1;height:1px;background:var(--hair)}
 
 .f .k{display:block;font-size:9.5px;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:#8194ad;line-height:1.4}
+  text-transform:uppercase;color:var(--ash-text-secondary);line-height:1.4}
 .f .v{font-size:14px;font-weight:600;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
 td.sm,.sub{font-size:11.5px;color:var(--muted)}
 
 /* ------------------------------------------------------------------ surfaces */
 section.pane,.card,.kpi,.sync-prog,.sync-card,.sync-sched{border-color:var(--edge)}
 .card{padding:18px}
-.kpi{background:linear-gradient(180deg,#fff,#fbfdfe)}
+.kpi{background:linear-gradient(180deg,var(--ash-surface-card),var(--ash-surface-raised))}
 .kpi .v{letter-spacing:-.02em}
 
 /* ------------------------------------------------------------------ controls
@@ -255,42 +271,41 @@ section.pane,.card,.kpi,.sync-prog,.sync-card,.sync-sched{border-color:var(--edg
 input[type=text],input[type=number],input[type=datetime-local],input[type=email],
 input[type=url],input[type=date],select{
   height:var(--ctl);padding:0 12px;font-size:13px;line-height:normal;
-  border:1px solid var(--edge);border-radius:9px;background:#fbfdfe;color:var(--ink)}
+  border:1px solid var(--edge);border-radius:var(--ash-radius-sm);background:var(--ash-surface-raised);color:var(--ink)}
 select{padding-right:30px;appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236b7f9e' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 11px center}
-input:hover,select:hover{border-color:#c4d5e3}
-input:focus,select:focus{border-color:var(--teal);background:#fff;
+input:hover,select:hover{border-color:var(--ash-border-default)}
+input:focus,select:focus{border-color:var(--teal);background:var(--ash-surface-card);
   box-shadow:0 0 0 3px rgba(23,180,185,.15);outline:none}
-input:disabled,select:disabled{background:#f3f6f9;color:#9aa9bd;cursor:not-allowed}
+input:disabled,select:disabled{background:var(--ash-surface-raised);color:var(--ash-text-muted);cursor:not-allowed}
 
 /* A button has to look like something you press: a real edge, a little lift off
    the page, and a press that moves. Without those a full-width primary reads as
    a coloured band and a ghost reads as an empty input. */
-button.btn{height:var(--ctl);padding:0 20px;font-size:13px;font-weight:600;border-radius:9px;
-  box-shadow:0 1px 2px rgba(16,32,64,.12),0 6px 16px rgba(23,180,185,.22)}
-button.btn:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px);
-  box-shadow:0 2px 4px rgba(16,32,64,.14),0 10px 22px rgba(23,180,185,.26)}
-button.btn:not(:disabled):active{transform:translateY(1px);
-  box-shadow:0 1px 2px rgba(16,32,64,.16);filter:brightness(.97)}
-button.btn.ghost{background:#fff;border:1px solid var(--edge);color:var(--navy);
-  box-shadow:0 1px 2px rgba(16,32,64,.07)}
-button.btn.ghost:hover:not(:disabled){border-color:var(--teal);background:#f8fdfd;
-  color:var(--teal);box-shadow:0 2px 6px rgba(16,32,64,.09)}
-button.btn:focus-visible,button.mini:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.btn{height:var(--ctl);padding:0 20px;font-size:13px;font-weight:var(--ash-fw-medium);
+  border-radius:var(--ash-radius-pill);box-shadow:var(--ash-shadow-sm)}
+button.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:var(--ash-shadow-md)}
+button.btn:not(:disabled):active{transform:translateY(1px);box-shadow:var(--ash-shadow-xs)}
+button.btn.go:not(:disabled):hover{box-shadow:var(--ash-shadow-brand)}
+button.btn.ghost{background:var(--ash-surface-card);border:1px solid var(--ash-border-default);
+  color:var(--ash-brand-blue);box-shadow:var(--ash-shadow-xs)}
+button.btn.ghost:hover:not(:disabled){border-color:var(--ash-border-brand);background:var(--ash-surface-subtle);
+  color:var(--ash-brand-blue);box-shadow:var(--ash-shadow-sm)}
+button.btn:focus-visible,button.mini:focus-visible{outline:2px solid var(--ash-focus-ring);outline-offset:2px}
 button.mini{box-shadow:0 1px 1px rgba(16,32,64,.05)}
 button.mini:not(:disabled):active{transform:translateY(1px);box-shadow:none}
 /* A disabled primary must not keep its confident gradient — that is what made
    "Place bid" look pressable when it was not. */
-button.btn:disabled,button.btn[disabled]{background:#eef2f6 !important;color:#7d8ea6 !important;
-  border-color:#dde5ee !important;box-shadow:none !important;filter:none !important;
+button.btn:disabled,button.btn[disabled]{background:var(--ash-surface-raised) !important;color:var(--ash-text-body) !important;
+  border-color:var(--ash-border-default) !important;box-shadow:none !important;filter:none !important;
   transform:none !important;opacity:1;cursor:not-allowed}
-button.mini{height:30px;padding:0 11px;font-size:11.5px;font-weight:600;border-radius:7px;
-  background:#fff;border:1px solid var(--edge);color:#5a6b85;box-shadow:0 1px 1px rgba(27,42,78,.04)}
-button.mini:hover:not(:disabled){border-color:var(--teal);color:var(--navy);background:#f8fdfd}
+button.mini{height:30px;padding:0 13px;font-size:11.5px;font-weight:var(--ash-fw-medium);border-radius:var(--ash-radius-pill);
+  background:var(--ash-surface-card);border:1px solid var(--edge);color:var(--ash-text-body);box-shadow:var(--ash-shadow-xs)}
+button.mini:hover:not(:disabled){border-color:var(--teal);color:var(--navy);background:var(--ash-surface-raised)}
 button.mini:active:not(:disabled){transform:translateY(1px)}
 button.mini:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:2px solid var(--ash-focus-ring);outline-offset:2px;border-radius:var(--ash-radius-sm)}
 
 .bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
 .bar .sp{flex:1}
@@ -299,14 +314,14 @@ button.mini:disabled{opacity:.5;cursor:not-allowed}
    Separators are the 1px GAP showing the container through — borders on cells
    leave a stub on the last column and row, which have no neighbour. */
 .grid2{display:grid;gap:1px;background:var(--hair);border:1px solid var(--edge);
-  border-radius:11px;overflow:hidden;margin-top:12px;
+  border-radius:var(--ash-radius-md);overflow:hidden;margin-top:12px;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}
-.f{background:#fff;padding:11px 14px;min-width:0}
+.f{background:var(--ash-surface-card);padding:11px 14px;min-width:0}
 .f:hover{background:var(--tint)}
 .f input,.f select,.f textarea{width:100%;max-width:100%;min-width:0;margin-top:5px}
 
 /* ---------------------------------------------------------------- tables */
-th{background:#fbfdfe;border-bottom:1px solid var(--edge);color:#7e8fa8;
+th{background:var(--ash-surface-raised);border-bottom:1px solid var(--edge);color:var(--ash-text-secondary);
   font-size:9.5px;letter-spacing:.11em;padding:10px 12px}
 td{border-bottom:1px solid var(--hair);padding:11px 12px;font-size:13px}
 tbody tr:last-child td{border-bottom:0}
@@ -340,22 +355,22 @@ table.fit td .tag,table.fit td .chip{white-space:nowrap}
 
 /* ---------------------------------------------------------- chips and notes */
 .chip,.tag{border:1px solid transparent;letter-spacing:.02em;white-space:nowrap}
-.chip.open{background:rgba(11,177,131,.11);border-color:rgba(11,177,131,.25);color:#07845f}
-.chip.soon{background:rgba(217,138,31,.11);border-color:rgba(217,138,31,.28);color:#96610f}
-.chip.closed,.chip.grey{background:#f1f5f9;border-color:var(--hair);color:#6b7f9e}
+.chip.open{background:var(--ash-surface-tint-positive);border-color:var(--ash-green-tint-1);color:var(--ash-text-positive)}
+.chip.soon{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.3);color:var(--ash-text-warning)}
+.chip.closed,.chip.grey{background:var(--ash-surface-muted);border-color:var(--hair);color:var(--ash-text-body)}
 /* On the book, but not trading today — a dormant client is neither green nor grey. */
-.chip.warn{background:rgba(217,138,31,.11);border-color:rgba(217,138,31,.28);color:#96610f}
+.chip.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.3);color:var(--ash-text-warning)}
 /* A price the issue decides, shown rather than hidden. readonly, not disabled:
    a greyed-out empty box reads as broken, a filled one that will not take a
    keystroke reads as "this is the number". */
-#pbPrice[readonly],#pbPrice:read-only{background:#f1f5f9;color:var(--ink);cursor:default}
+#pbPrice[readonly],#pbPrice:read-only{background:var(--ash-surface-raised);color:var(--ink);cursor:default}
 /* The UCC field says what is wrong with the UCC, beside the UCC. */
-#pane-place .pb-row .f.bad input{border-color:var(--red);background:#fff5f5}
+#pane-place .pb-row .f.bad input{border-color:var(--red);background:var(--ash-surface-tint-negative)}
 #pane-place .pb-row .f .fh.bad{color:var(--red);font-weight:600}
-#pane-place .pb-row .f .fh.warn{color:#96610f;font-weight:600}
-.tag{background:#f1f5f9;border-color:var(--hair)}
-.tag.ret{background:rgba(11,177,131,.1);border-color:rgba(11,177,131,.22)}
-.tag.hni{background:rgba(36,63,142,.08);border-color:rgba(36,63,142,.18)}
+#pane-place .pb-row .f .fh.warn{color:var(--ash-text-warning);font-weight:600}
+.tag{background:var(--ash-surface-raised);border-color:var(--hair)}
+.tag.ret{background:var(--ash-surface-tint-positive);border-color:var(--ash-green-tint-1)}
+.tag.hni{background:var(--ash-surface-tint-blue);border-color:var(--ash-border-brand-subtle)}
 
 .note{font-size:12.5px;line-height:1.65;border-color:var(--hair);border-left-width:3px;
   padding:12px 15px;margin:12px 0}
@@ -365,20 +380,20 @@ table.fit td .tag,table.fit td .chip{white-space:nowrap}
 .note.warn{border-left-color:var(--amber)}
 
 /* ------------------------------------------------------------ row expander */
-tr.rowdet > td{background:linear-gradient(180deg,#f9fcfd,#f4f9fb);
+tr.rowdet > td{background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-subtle));
   border-bottom:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hair)}
 .rowdet-in{padding:16px 18px 18px;border-left:3px solid var(--teal)}
 .rowdet-in > .bar b{color:var(--navy);letter-spacing:-.01em}
 .rowdet-in .grid2{background:var(--hair);box-shadow:var(--shadow-s)}
-.rowdet-in .note{background:#fff}
+.rowdet-in .note{background:var(--ash-surface-card)}
 
 /* ------------------------------------------------------------------- docs */
 .docs{margin-top:10px}
-.doc{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:#fff;
-  border:1px solid var(--edge);border-radius:10px;margin-bottom:8px;transition:.14s}
+.doc{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:var(--ash-surface-card);
+  border:1px solid var(--edge);border-radius:var(--ash-radius-md);margin-bottom:8px;transition:.14s}
 .doc:hover{border-color:rgba(23,180,185,.45);box-shadow:var(--shadow-s)}
 .doc .ic{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
-  padding:5px 7px;border-radius:6px;background:rgba(36,63,142,.08);color:var(--navy)}
+  padding:5px 7px;border-radius:var(--ash-radius-sm);background:rgba(36,63,142,.08);color:var(--navy)}
 .doc .tx{flex:1;min-width:0}
 .doc .tx a{text-decoration:none}
 .doc .tx a:hover b{text-decoration:underline}
@@ -452,7 +467,7 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
 @media (max-width:640px){
   main{padding:0 11px 32px}
   nav.tabs{padding:10px 11px 0}
-  section.pane{padding:13px;border-radius:12px}
+  section.pane{padding:13px;border-radius:var(--ash-radius-md)}
   .card{padding:14px}
   header.top{padding:9px 12px}
   header.top img{height:28px}
@@ -511,7 +526,7 @@ tbody tr[data-rowclick],tbody tr:has([data-detail]){cursor:pointer}
 /* ---- footer ---- */
 .app-foot{max-width:1560px;margin:26px auto 0;padding:16px 20px 30px;
   border-top:1px solid var(--hair);font-size:11.5px;line-height:1.8;color:var(--muted);text-align:center}
-.app-foot .copy{color:#93a4bb}
+.app-foot .copy{color:var(--ash-text-muted)}
 @media print{.app-foot{display:none}}
 
 /* ---- pagination ---- */
@@ -563,7 +578,7 @@ button.no-grant:hover{transform:none}
 
 /* An empty cell in an exchange-file preview. Optional fields are legitimately blank
    in these files, and a run of empty cells is impossible to count across. */
-.dash{color:var(--line-s,#c9d3dd)}
+.dash{color:var(--line-s)}
 
 /* Columns shown on screen but deliberately absent from the exchange file. Shaded
    and fenced off with a left rule, so nobody reads the preview as a picture of what
@@ -576,7 +591,7 @@ th.off-file-first,td.off-file-first{border-left:2px solid rgba(18,110,130,.28)}
 
 /* The read-only total on the bid form. Derived, never typed — so it must not look
    like somewhere to type. */
-#pbValue{background:#f1f3f7;color:var(--navy);font-weight:650;cursor:default}
+#pbValue{background:var(--ash-surface-raised);color:var(--navy);font-weight:650;cursor:default}
 
 /* A negative free margin is not a rounding artefact — it means live bids exceed the
    margin behind them, and it must not read as just another number. */
@@ -667,7 +682,7 @@ td.n.neg{color:var(--red);font-weight:650}
    block where a cell would have been — it reads as a missing value. Here the
    container is white and each cell draws its own hairline instead, so the space
    after the last field is simply empty. */
-.place-side .grid2{background:#fff}
+.place-side .grid2{background:var(--ash-surface-card)}
 .place-side .grid2 .f .v{font-size:12.5px;margin-top:2px}
 .place-side .bar{margin-bottom:8px}
 
@@ -680,8 +695,8 @@ td.n.neg{color:var(--red);font-weight:650}
 
 /* The derived figure. Big enough to check at a glance against the ₹2,00,000 cap,
    and visibly not an input. */
-.pb-total{margin-top:12px;padding:10px 14px;border:1px solid var(--edge);border-radius:11px;
-  background:linear-gradient(180deg,#f8fbfd,#f2f7fb)}
+.pb-total{margin-top:12px;padding:10px 14px;border:1px solid var(--edge);border-radius:var(--ash-radius-md);
+  background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-raised))}
 .pb-total .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
   font-weight:600}
 .pb-total .v{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--navy);
@@ -708,7 +723,7 @@ td.n.neg{color:var(--red);font-weight:650}
 .legend.sumline{margin:-4px 0 14px;gap:18px;flex-wrap:wrap;font-size:12.5px}
 .legend.win{flex-wrap:wrap;gap:4px 14px;font-size:11px;line-height:1.5}
 .legend.win b{font-weight:600}
-.tag.ok-tag{background:rgba(6,118,71,.12);border-color:rgba(6,118,71,.3);color:#067647;font-weight:650}
+.tag.ok-tag{background:rgba(6,118,71,.12);border-color:rgba(6,118,71,.3);color:var(--ash-text-positive);font-weight:650}
 
 /* ------------------------------------------------------------- bid book totals --
    The exchange allots Retail and Non-Retail separately, against separate reserved
@@ -717,7 +732,7 @@ td.n.neg{color:var(--red);font-weight:650}
    used in the issue cards' split bar. */
 .totals{display:grid;gap:10px;margin:0 0 14px;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.totals .tot{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;
+.totals .tot{border:1px solid var(--line);border-radius:var(--ash-radius-md);padding:11px 13px;background:var(--ash-surface-card);
   border-left-width:3px}
 .totals .tot .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .totals .tot .n{font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -725,22 +740,22 @@ td.n.neg{color:var(--red);font-weight:650}
 .totals .tot .v{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--navy);margin-top:3px}
 .totals .tot.r{border-left-color:var(--red)}
 .totals .tot.h{border-left-color:var(--navy)}
-.totals .tot.t{border-left-color:var(--teal);background:linear-gradient(180deg,#f7fbfd,#fff)}
+.totals .tot.t{border-left-color:var(--teal);background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-card))}
 .totals .tot.d{border-left-color:var(--line-s);opacity:.75}
 
 /* The per-page subtotal under the table: clearly a subtotal, not the book. */
-#bookTbl tfoot td{background:#f7fafc;font-weight:650;color:var(--muted);border-top:2px solid var(--line)}
+#bookTbl tfoot td{background:var(--ash-surface-raised);font-weight:650;color:var(--muted);border-top:2px solid var(--line)}
 #bookTbl tfoot td.n{font-family:var(--mono);color:var(--navy)}
 
 /* Modify and Cancel sit in the last column, which is the first thing a horizontal
    scroll hides — and they are the two things a desk reaches for during a window.
    Pin that column so scrolling reveals the data, never the actions. */
 #bookTbl thead th:last-child,
-#bookTbl tbody td:last-child{position:sticky;right:0;background:#fff;
+#bookTbl tbody td:last-child{position:sticky;right:0;background:var(--ash-surface-card);
   box-shadow:-6px 0 8px -6px rgba(16,24,40,.16);white-space:nowrap}
-#bookTbl thead th:last-child{background:#f7fafc;z-index:2}
-#bookTbl tbody tr:hover td:last-child{background:#f9fcfd}
-#bookTbl tfoot td:last-child{position:sticky;right:0;background:#f7fafc}
+#bookTbl thead th:last-child{background:var(--ash-surface-raised);z-index:2}
+#bookTbl tbody tr:hover td:last-child{background:var(--ash-surface-raised)}
+#bookTbl tfoot td:last-child{position:sticky;right:0;background:var(--ash-surface-raised)}
 
 /* Client-wise margin. Free margin below zero is not a styling flourish: it means
    live bids already exceed the margin behind them, and it has to be findable by eye
@@ -784,12 +799,12 @@ td.n.neg{color:var(--red);font-weight:650}
   .topmore {
     display: flex; flex-direction: column; justify-content: center; gap: 4px;
     width: 44px; height: 44px; padding: 0 11px;
-    border: 1px solid var(--line); border-radius: 10px;
+    border: 1px solid var(--line); border-radius: var(--ash-radius-md);
     background: var(--white); cursor: pointer; flex: 0 0 auto;
   }
-  .topmore span { display: block; height: 2px; border-radius: 2px; background: var(--navy); }
+  .topmore span { display: block; height: 2px; border-radius: var(--ash-radius-xs); background: var(--navy); }
   .topmore[aria-expanded="true"] { background: var(--navy); }
-  .topmore[aria-expanded="true"] span { background: #fff; }
+  .topmore[aria-expanded="true"] span { background: var(--ash-surface-card); }
 
   /* ---- the sheet the header folds into ---- */
   .topsheet {
@@ -848,7 +863,7 @@ td.n.neg{color:var(--red);font-weight:650}
   section.pane { padding: 0; background: transparent; box-shadow: none; border: 0; }
   section.pane > .card,
   section.pane > .bar { margin-left: 0; margin-right: 0; }
-  .card { padding: 13px 13px 14px; border-radius: 12px; }
+  .card { padding: 13px 13px 14px; border-radius: var(--ash-radius-md); }
 
   /* A filter bar on a phone is a stack of full-width rows, not a wrapped line.
      "Show closed too" was breaking across three lines next to a bare checkbox. */
@@ -874,13 +889,13 @@ td.n.neg{color:var(--red);font-weight:650}
 .mdl-veil { position: fixed; inset: 0; z-index: 70; background: rgba(16,24,40,.38);
   display: flex; align-items: center; justify-content: center; padding: 16px; }
 .mdl-veil[hidden] { display: none; }
-.mdl { background: #fff; border: 1px solid var(--line, #e2e8f0); border-radius: 14px;
+.mdl { background: var(--ash-surface-card); border: 1px solid var(--line); border-radius: var(--ash-radius-lg);
   box-shadow: 0 18px 48px rgba(16,24,40,.22); width: 100%; max-width: 420px;
   max-height: calc(100vh - 32px); overflow: auto; }
 .mdl h3 { margin: 0; padding: 14px 16px 10px; font-size: 15px; }
 .mdl .mdl-body { padding: 0 16px 8px; }
 .mdl .mdl-body label { display: block; margin: 0 0 10px; font-size: 12px;
-  letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #64748b); }
+  letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .mdl .mdl-body label input { display: block; width: 100%; margin-top: 4px;
   text-transform: none; letter-spacing: normal; }
 .mdl .mdl-foot { display: flex; gap: 8px; padding: 10px 16px 14px; }

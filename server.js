@@ -223,6 +223,13 @@ const STATIC = {
   index: 'index.html',
   etag: true,
   setHeaders(res, filePath) {
+    // The self-hosted Poppins files never change under a given name, so they get
+    // the immutable year rather than a revalidation every five minutes on every
+    // page view. Everything else keeps the short cache.
+    if (/\.woff2?$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return;
+    }
     res.setHeader('Cache-Control', filePath.endsWith('.html')
       ? 'no-cache'                      // always revalidate the shell
       : 'public, max-age=300, must-revalidate');

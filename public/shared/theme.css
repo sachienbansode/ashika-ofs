@@ -1,164 +1,429 @@
 /* ==========================================================================
    Ashika OFS — shared theme.
-   Taken from the ashika-ofs-bidding.html prototype so the client journey and the
-   desk are one product, not two. Both front ends load this file.
+   Built on Ashika Design System v2 (Figma export, 26 Nov 2026). The client
+   journey, the partner desk and the back office are one product, so all three
+   front ends load this one file.
 
-   Fonts are a system stack: the CSP allows 'self' only, and Google Fonts would be
-   blocked. Self-host Poppins + IBM Plex Mono under /shared/fonts/ and add @font-face
-   here to match the prototype exactly.
+   Two layers, deliberately:
+
+     --ash-*   the design system's own semantic tokens, named exactly as the
+               Figma variables are (--ash-text-heading, --ash-action-primary,
+               --ash-space-5 …). New work should only ever use these.
+
+     the short legacy names (--navy, --line, --r …) are kept as ALIASES onto the
+               --ash-* layer. ~1,600 lines of existing component CSS reference
+               them; aliasing means the whole app re-brands from this block
+               rather than from 1,600 separate edits, and nothing is left on an
+               off-brand hex by accident.
+
+   Poppins is self-hosted under /shared/fonts/. It has to be: the CSP is
+   script/style/font-src 'self' and Google Fonts would be blocked outright.
+   latin covers the UI; latin-ext is what carries the rupee sign (U+20B9), so
+   both subsets ship. ▲ / ▼ are not in either subset and fall through to the
+   system stack, which is why the stack is still there behind Poppins.
    ========================================================================== */
+
+/* ---------- Poppins 300 / 400 / 500 / 600 / 700, self-hosted ---------- */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-300-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-ext-300-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-500-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-600-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-700-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;
+  src:url('/shared/fonts/poppins-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{
-  --navy:#243f8e; --navy-d:#1a2f6b; --teal:#17b4b9; --cyan:#19b7d0; --green:#0bb183;
-  --ink:#1b2a4e; --muted:#6b7f9e; --line:#e2ecf2; --line-s:#eef4f7;
-  --paper:#eef5f7; --white:#fff; --amber:#d98a1f; --red:#d64550;
-  --shadow:0 1px 2px rgba(27,42,78,.06), 0 8px 28px rgba(27,42,78,.07);
-  --shadow-s:0 1px 2px rgba(27,42,78,.05), 0 3px 10px rgba(27,42,78,.05);
-  --r:14px; --r-s:9px;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  /* ====================== Ashika Design System v2 ======================= */
+
+  /* --- primitives: the sweep, the ramps. Never referenced directly in
+         component CSS — they exist so the semantic tokens below have a single
+         place to point at. --- */
+  --ash-blue-900:#243F8D; --ash-blue-800:#205D9D; --ash-blue-700:#2377AB;
+  --ash-blue-600:#2095BD; --ash-cyan-500:#25B6D1; --ash-teal-500:#1DB4B6;
+  --ash-teal-400:#0FB19D; --ash-green-500:#00B185; --ash-green-400:#00B26B;
+  --ash-blue-tint-2:#E1E0ED; --ash-blue-tint-1:#B1B0D2;
+  --ash-blue-shade-1:#132361; --ash-blue-shade-2:#000943;
+  --ash-cyan-tint-2:#EAF3F5; --ash-cyan-tint-1:#C6E3EC;
+  --ash-cyan-shade-1:#117C8F; --ash-cyan-shade-2:#005866;
+  --ash-green-tint-2:#E8F4EB; --ash-green-tint-1:#C2E3CC;
+  --ash-green-shade-1:#007A48; --ash-green-shade-2:#005730;
+  --ash-grey-100:#F4F5F6; --ash-grey-150:#E8EBF1; --ash-grey-200:#D1D3D4;
+  --ash-grey-400:#A7A9AC; --ash-grey-500:#808287; --ash-grey-700:#58595B;
+  --ash-grey-900:#141415;
+  --ash-red-500:#D4453F; --ash-red-50:#FBEAE9;
+  --ash-amber-500:#E8A13A; --ash-amber-50:#FDF3E3;
+  --ash-blue-hover:#1C3270; --ash-green-hover:#009A5C;
+
+  /* --- semantic: brand --- */
+  --ash-brand-blue:var(--ash-blue-900);
+  --ash-brand-cyan:var(--ash-cyan-500);
+  --ash-brand-green:var(--ash-green-400);
+  --ash-brand-white:#FFFFFF;
+
+  /* --- semantic: text --- */
+  --ash-text-heading:var(--ash-blue-900);
+  --ash-text-strong:var(--ash-grey-900);
+  --ash-text-body:var(--ash-grey-700);
+  --ash-text-secondary:var(--ash-grey-500);
+  --ash-text-muted:var(--ash-grey-400);        /* 2.41:1 — non-essential only */
+  --ash-text-on-brand:#FFFFFF;
+  --ash-text-link:var(--ash-blue-800);
+  --ash-text-positive:var(--ash-green-shade-1);
+  --ash-text-negative:#B3302B;                 /* darkened red-500 for text on tint */
+  --ash-text-warning:#8A5A10;                  /* darkened amber-500 for text on tint */
+
+  /* --- semantic: surface --- */
+  --ash-surface-page:#FFFFFF;
+  --ash-surface-card:#FFFFFF;
+  --ash-surface-raised:var(--ash-grey-100);
+  --ash-surface-muted:var(--ash-grey-150);
+  --ash-surface-subtle:var(--ash-cyan-tint-2);
+  --ash-surface-subtle-green:var(--ash-green-tint-2);
+  --ash-surface-brand:var(--ash-blue-900);
+  --ash-surface-brand-deep:var(--ash-blue-shade-1);
+  --ash-surface-inverse:var(--ash-grey-900);
+  --ash-surface-tint-blue:var(--ash-blue-tint-2);
+  --ash-surface-tint-cyan:var(--ash-cyan-tint-2);
+  --ash-surface-tint-positive:var(--ash-green-tint-2);
+  --ash-surface-tint-negative:var(--ash-red-50);
+  --ash-surface-tint-warning:var(--ash-amber-50);
+  --ash-surface-glass:rgba(255,255,255,.72);
+  --ash-surface-glass-strong:rgba(255,255,255,.86);
+  --ash-scrim-modal:rgba(19,35,97,.42);
+
+  /* --- semantic: border --- */
+  --ash-border-default:var(--ash-grey-200);
+  --ash-border-subtle:var(--ash-blue-tint-2);
+  --ash-border-strong:var(--ash-grey-400);
+  --ash-border-brand:var(--ash-blue-900);
+  --ash-border-brand-subtle:var(--ash-blue-tint-1);
+  --ash-border-glass:rgba(255,255,255,.35);
+
+  /* --- semantic: action. Primary blue is the workhorse; accent green marks
+         the ONE key action per view. --- */
+  --ash-action-primary:var(--ash-blue-900);
+  --ash-action-primary-hover:var(--ash-blue-hover);
+  --ash-action-primary-active:var(--ash-blue-shade-1);
+  --ash-action-accent:var(--ash-green-400);
+  --ash-action-accent-hover:var(--ash-green-hover);
+  --ash-action-accent-active:var(--ash-green-shade-1);
+  --ash-focus-ring:var(--ash-cyan-500);
+
+  /* --- semantic: signal. Always paired with ▲/▼ or +/−, never colour alone. --- */
+  --ash-signal-positive:var(--ash-green-400);
+  --ash-signal-negative:var(--ash-red-500);
+  --ash-signal-warning:var(--ash-amber-500);
+
+  /* --- semantic: chart, in sweep order --- */
+  --ash-chart-1:var(--ash-blue-900); --ash-chart-2:var(--ash-cyan-500);
+  --ash-chart-3:var(--ash-green-400); --ash-chart-4:var(--ash-blue-600);
+  --ash-chart-5:var(--ash-teal-400);  --ash-chart-6:var(--ash-blue-tint-1);
+  --ash-chart-grid:var(--ash-blue-tint-2); --ash-chart-axis:var(--ash-grey-400);
+
+  /* --- spacing: 4-point scale --- */
+  --ash-space-0:0px;  --ash-space-1:4px;  --ash-space-2:8px;  --ash-space-3:12px;
+  --ash-space-4:16px; --ash-space-5:24px; --ash-space-6:32px; --ash-space-7:48px;
+  --ash-space-8:64px; --ash-space-9:96px; --ash-space-10:128px;
+
+  /* --- radius: everything interactive is rounded --- */
+  --ash-radius-xs:4px;   /* small chips  */
+  --ash-radius-sm:8px;   /* inputs       */
+  --ash-radius-md:12px;  /* tiles        */
+  --ash-radius-lg:16px;  /* cards        */
+  --ash-radius-xl:24px;  /* sheets       */
+  --ash-radius-2xl:32px; /* hero panels  */
+  --ash-radius-pill:999px;
+
+  /* --- layout --- */
+  --ash-container-sm:640px; --ash-container-md:880px;
+  --ash-container-lg:1120px; --ash-container-xl:1320px;
+  --ash-gutter:24px;
+
+  /* --- elevation: two-layer, navy-tinted. Never harsh black. --- */
+  --ash-shadow-xs:0 1px 2px rgba(20,32,71,.05), 0 0 0 1px rgba(36,63,141,.04);
+  --ash-shadow-sm:0 1px 2px rgba(20,32,71,.06), 0 2px 6px rgba(20,32,71,.05);
+  --ash-shadow-md:0 2px 4px rgba(20,32,71,.05), 0 6px 16px rgba(20,32,71,.08);
+  --ash-shadow-lg:0 4px 8px rgba(20,32,71,.05), 0 16px 36px rgba(20,32,71,.11);
+  --ash-shadow-xl:0 8px 16px rgba(19,35,97,.07), 0 32px 72px rgba(19,35,97,.15);
+  --ash-shadow-brand:0 2px 6px rgba(0,178,107,.16), 0 10px 24px rgba(0,178,107,.24);
+  --ash-shadow-inset:inset 0 1px 2px rgba(36,63,141,.08);
+
+  /* --- gradients: one signature, used once or twice per view --- */
+  --ash-gradient-sweep:linear-gradient(90deg,#243F8D 0%,#2095BD 35%,#25B6D1 55%,#0FB19D 75%,#00B26B 100%);
+  --ash-gradient-hero:linear-gradient(135deg,#132361 0%,#243F8D 45%,#205D9D 100%);
+  --ash-gradient-wash:linear-gradient(180deg,#EAF3F5 0%,#FFFFFF 100%);
+
+  /* --- type --- */
+  --ash-font:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --ash-font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --ash-fw-light:300; --ash-fw-regular:400; --ash-fw-medium:500;
+  --ash-fw-semibold:600; --ash-fw-bold:700;
+  --ash-track-heading:-0.02em;   /* −2% on every display/heading style */
+  --ash-track-overline:0.12em;
+
+  /* ================= legacy aliases — do not add to this list ============
+     Everything below is the old variable name pointing at a design system
+     token. Component CSS written before v2 keeps working and comes out on
+     brand. New rules use the --ash-* names directly. */
+  --navy:var(--ash-brand-blue);
+  --navy-d:var(--ash-blue-shade-1);
+  --teal:var(--ash-brand-cyan);
+  --cyan:var(--ash-brand-cyan);
+  --green:var(--ash-brand-green);
+  --ink:var(--ash-text-strong);
+  --body:var(--ash-text-body);
+  --muted:var(--ash-text-body);        /* essential small text: 7.01:1, not 3.78:1 */
+  --line:var(--ash-border-subtle);
+  --line-s:var(--ash-cyan-tint-2);
+  --hair:var(--ash-border-subtle);
+  --wash:var(--ash-surface-raised);
+  --paper:var(--ash-cyan-tint-2);
+  --white:var(--ash-surface-card);
+  --amber:var(--ash-signal-warning);
+  --red:var(--ash-signal-negative);
+  --shadow:var(--ash-shadow-md);
+  --shadow-s:var(--ash-shadow-sm);
+  --r:var(--ash-radius-lg);
+  --r-s:var(--ash-radius-sm);
+  --sans:var(--ash-font);
+  --mono:var(--ash-font-mono);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  font-family:var(--sans);
-  background:var(--paper);
-  background-image:radial-gradient(1100px 520px at 12% -8%, rgba(23,180,185,.16), transparent 60%),
-                   radial-gradient(900px 460px at 100% 0%, rgba(36,63,142,.12), transparent 55%);
+  font-family:var(--ash-font);
+  font-weight:var(--ash-fw-light);
+  /* gradient-wash: the design system's quiet section wash, fixed so the page
+     reads as one surface however far it scrolls. */
+  background:var(--ash-cyan-tint-2);
+  background-image:var(--ash-gradient-wash);
+  background-repeat:no-repeat;
   background-attachment:fixed;
-  color:var(--ink); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  color:var(--ash-text-body); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
 }
-.num,input[type=number],.mono,.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
-h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+/* Poppins ships no tabular-figure feature, so money and references stay on the
+   mono stack — which is what "numeric columns use tabular figures" actually
+   needs. Weight 400, because Poppins Light next to mono looks mismatched. */
+.num,input[type=number],.mono,.m{font-family:var(--ash-font-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;font-weight:var(--ash-fw-medium);letter-spacing:var(--ash-track-heading);
+  line-height:1.1;color:var(--ash-text-heading)}
+strong,b{font-weight:var(--ash-fw-medium);color:var(--ash-text-strong)}
 button{font-family:inherit;cursor:pointer}
-a{color:var(--navy)}
+/* Checkbox, radio and range: every selected state is action-accent green. */
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--ash-action-accent)}
+a{color:var(--ash-text-link)}
+/* One focus treatment for the whole app: the cyan focus ring. */
+:focus-visible{outline:2px solid var(--ash-focus-ring);outline-offset:2px;border-radius:var(--ash-radius-xs)}
 .hide{display:none !important}
 .spacer{flex:1}
 
 /* ---------- shell ---------- */
-.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
-.topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--white);
-  border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;box-shadow:var(--shadow-s);margin-bottom:18px}
+.wrap{max-width:var(--ash-container-xl);margin:0 auto;padding:20px 18px 64px}
+.topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ash-surface-card);
+  border:1px solid var(--ash-border-subtle);border-radius:var(--ash-radius-lg);padding:12px 18px;
+  box-shadow:var(--ash-shadow-sm);margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand img{height:38px;width:auto;display:block}
-.brand .rule{width:1px;height:30px;background:var(--line)}
-.brand .tag{font-size:12.5px;font-weight:600;color:var(--navy);letter-spacing:.14em;text-transform:uppercase}
-.brand .tag small{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:none;margin-top:1px}
+/* Clear space of half the symbol height on all sides, per the logo rules. */
+.brand img{height:38px;width:auto;display:block;padding:0 2px}
+.brand .rule{width:1px;height:30px;background:var(--ash-border-subtle)}
+.brand .tag{font-size:11px;font-weight:var(--ash-fw-semibold);color:var(--ash-brand-green);
+  letter-spacing:var(--ash-track-overline);text-transform:uppercase}
+.brand .tag small{display:block;font-size:10.5px;font-weight:var(--ash-fw-light);color:var(--ash-text-secondary);
+  letter-spacing:.02em;text-transform:none;margin-top:2px}
 .who{display:flex;align-items:center;gap:11px}
-.who .av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--teal),var(--navy));color:#fff;font-weight:600;font-size:13px}
-.who .nm{font-weight:600;font-size:13.5px;line-height:1.25}
-.who .cd{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+/* Avatar: circular with initials, brand tone on a light surface. */
+.who .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ash-surface-brand);color:var(--ash-text-on-brand);
+  font-weight:var(--ash-fw-medium);font-size:13px;letter-spacing:.02em}
+.who .nm{font-weight:var(--ash-fw-medium);font-size:13.5px;line-height:1.25;color:var(--ash-text-strong)}
+.who .cd{font-size:11.5px;color:var(--ash-text-secondary);font-family:var(--ash-font-mono)}
 
-/* ---------- chips & pills ---------- */
-.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.03em}
-.chip.retail{background:rgba(11,177,131,.12);color:#07845f}
-.chip.hni{background:rgba(36,63,142,.1);color:var(--navy)}
-.chip.open{background:rgba(11,177,131,.13);color:#07845f}
-.chip.closed{background:rgba(214,69,80,.11);color:var(--red)}
-.chip.soon{background:rgba(217,138,31,.14);color:var(--amber)}
-.chip.grey{background:#eef2f6;color:var(--muted)}
+/* ---------- the signature sweep ----------
+ * SweepDivider. Once or twice per view, never more — it is the identity, not a
+ * decoration. */
+.sweep{height:3px;border-radius:var(--ash-radius-pill);background:var(--ash-gradient-sweep)}
+.sweep.hair{height:1.5px}
+
+/* ---------- chips, badges & pills ----------
+ * Badges are read-only status labels, tags are selectable filters; both are
+ * pill-shaped. Gains and losses never travel on colour alone — the markup
+ * carries ▲ / ▼ or +/−. */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--ash-radius-pill);
+  font-size:11px;font-weight:var(--ash-fw-medium);letter-spacing:.02em}
+.chip.retail{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
+.chip.hni{background:var(--ash-surface-tint-blue);color:var(--ash-brand-blue)}
+.chip.open{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
+.chip.closed{background:var(--ash-surface-tint-negative);color:var(--ash-text-negative)}
+.chip.soon{background:var(--ash-surface-tint-warning);color:var(--ash-text-warning)}
+.chip.grey{background:var(--ash-surface-muted);color:var(--ash-text-body)}
 .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .dot.live{animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.cutpill{display:flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:600;
-  background:rgba(11,177,131,.1);border:1px solid rgba(11,177,131,.3);color:#07845f;letter-spacing:.03em;white-space:nowrap}
-.cutpill b{font-family:var(--mono);font-size:13.5px;letter-spacing:0}
-.cutpill.warn{background:rgba(217,138,31,.12);border-color:rgba(217,138,31,.38);color:#8a5a10}
-.cutpill.shut{background:rgba(214,69,80,.08);border-color:rgba(214,69,80,.3);color:var(--red)}
+.cutpill{display:flex;align-items:center;gap:8px;border-radius:var(--ash-radius-pill);padding:6px 14px;
+  font-size:11px;font-weight:var(--ash-fw-medium);background:var(--ash-surface-tint-positive);
+  border:1px solid var(--ash-green-tint-1);color:var(--ash-text-positive);letter-spacing:.02em;white-space:nowrap}
+.cutpill b{font-family:var(--ash-font-mono);font-size:13.5px;letter-spacing:0;color:inherit}
+.cutpill.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.38);color:var(--ash-text-warning)}
+.cutpill.shut{background:var(--ash-surface-tint-negative);border-color:rgba(212,69,63,.3);color:var(--ash-text-negative)}
 
-/* ---------- tabs ---------- */
-.tabs{display:flex;gap:4px;background:#f2f6f9;border-radius:10px;padding:4px}
-.tabs button{border:0;background:transparent;padding:7px 15px;border-radius:7px;
-  font-size:12.5px;font-weight:600;color:var(--muted);transition:.16s}
-.tabs button:hover{color:var(--navy)}
-.tabs button.on{background:var(--white);color:var(--navy);box-shadow:var(--shadow-s)}
+/* ---------- tabs & segmented control ----------
+ * This is the design system's SegmentedControl: a tinted track with a white
+ * pill, and the active label in brand green. */
+.tabs{display:flex;gap:4px;background:var(--ash-surface-subtle);border-radius:var(--ash-radius-pill);padding:4px}
+.tabs button{border:0;background:transparent;padding:7px 15px;border-radius:var(--ash-radius-pill);
+  font-size:12.5px;font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
+.tabs button:hover{color:var(--ash-brand-blue)}
+.tabs button.on{background:var(--ash-surface-card);color:var(--ash-action-accent-active);box-shadow:var(--ash-shadow-xs)}
 
-/* ---------- buttons ---------- */
-.btn{border:1px solid transparent;border-radius:9px;padding:10px 17px;font-size:13px;font-weight:600;
+/* ---------- buttons ----------
+ * Pill-shaped. Primary blue is the workhorse; accent green marks the single most
+ * important action on the view; destructive red only on a confirm step. Heights
+ * follow the 36 / 44 / 52 ladder. Never two primaries side by side. */
+.btn{border:1px solid transparent;border-radius:var(--ash-radius-pill);padding:0 20px;min-height:44px;
+  font-size:13.5px;font-weight:var(--ash-fw-medium);letter-spacing:.005em;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s;white-space:nowrap}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-p{background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;box-shadow:0 4px 14px rgba(23,180,185,.3)}
-.btn-p:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px)}
-.btn-g{background:linear-gradient(135deg,var(--green),#0a9b96);color:#fff;box-shadow:0 4px 14px rgba(11,177,131,.3)}
-.btn-g:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px)}
-.btn-o{background:#fff;border-color:var(--line);color:var(--navy)}
-.btn-o:not(:disabled):hover{border-color:var(--teal);color:var(--teal)}
-.btn-d{background:#fff;border-color:rgba(214,69,80,.35);color:var(--red)}
-.btn-d:not(:disabled):hover{background:rgba(214,69,80,.06)}
-.btn-sm{padding:6px 11px;font-size:11.5px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.btn-p{background:var(--ash-action-primary);color:var(--ash-text-on-brand);box-shadow:var(--ash-shadow-sm)}
+.btn-p:not(:disabled):hover{background:var(--ash-action-primary-hover);box-shadow:var(--ash-shadow-md)}
+.btn-p:not(:disabled):active{background:var(--ash-action-primary-active)}
+.btn-g{background:var(--ash-action-accent);color:var(--ash-text-on-brand);box-shadow:var(--ash-shadow-brand)}
+.btn-g:not(:disabled):hover{background:var(--ash-action-accent-hover)}
+.btn-g:not(:disabled):active{background:var(--ash-action-accent-active)}
+.btn-o{background:var(--ash-surface-card);border-color:var(--ash-border-default);color:var(--ash-brand-blue)}
+.btn-o:not(:disabled):hover{border-color:var(--ash-border-brand);background:var(--ash-surface-subtle)}
+.btn-d{background:var(--ash-surface-card);border-color:rgba(212,69,63,.35);color:var(--ash-signal-negative)}
+.btn-d:not(:disabled):hover{background:var(--ash-surface-tint-negative)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:12px}
+.btn-lg{min-height:52px;padding:0 26px;font-size:15px}
 .btn-block{width:100%}
-.btn-lnk{background:none;border:0;color:var(--teal);font-weight:600;font-size:12.5px;padding:4px 2px}
-.btn-lnk:disabled{color:var(--muted)}
+.btn-lnk{background:none;border:0;color:var(--ash-text-link);font-weight:var(--ash-fw-medium);
+  font-size:12.5px;padding:4px 2px;min-height:0;border-radius:var(--ash-radius-xs)}
+.btn-lnk:hover:not(:disabled){color:var(--ash-brand-blue);text-decoration:underline}
+.btn-lnk:disabled{color:var(--ash-text-body)}
 
-/* ---------- cards & forms ---------- */
-.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s)}
-.card-h{padding:15px 18px;border-bottom:1px solid var(--line-s);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card-h h3{font-size:14px}
-.card-h .sub{font-size:11.5px;color:var(--muted);font-weight:400}
+/* ---------- cards & forms ----------
+ * Cards group related information on radius-lg with a border-subtle outline. */
+.card{background:var(--ash-surface-card);border:1px solid var(--ash-border-subtle);
+  border-radius:var(--ash-radius-lg);box-shadow:var(--ash-shadow-sm)}
+.card-h{padding:15px 18px;border-bottom:1px solid var(--ash-border-subtle);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h h3{font-size:14.5px}
+.card-h .sub{font-size:11.5px;color:var(--ash-text-body);font-weight:var(--ash-fw-light)}
 .card-b{padding:18px}
-.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
-label.fl{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.inp{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fbfdfe;
-  font-family:inherit;font-size:14px;color:var(--ink);transition:.15s;outline:none}
-.inp:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(23,180,185,.14)}
-.inp.big{font-size:18px;font-weight:600;letter-spacing:.09em;font-family:var(--mono)}
-.inp.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(214,69,80,.12)}
+/* Overline: 11px SemiBold, +12% tracking, uppercase, in brand green. */
+.eyebrow{font-size:11px;font-weight:var(--ash-fw-semibold);letter-spacing:var(--ash-track-overline);
+  text-transform:uppercase;color:var(--ash-brand-green)}
+/* Inputs keep their label visible above the field. */
+label.fl{display:block;font-size:11.5px;font-weight:var(--ash-fw-medium);letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ash-text-body);margin-bottom:6px}
+.inp{width:100%;padding:11px 13px;border:1px solid var(--ash-border-default);border-radius:var(--ash-radius-sm);
+  background:var(--ash-surface-card);font-family:inherit;font-weight:var(--ash-fw-regular);font-size:14px;
+  color:var(--ash-text-strong);transition:.15s;outline:none}
+.inp::placeholder{color:var(--ash-text-muted)}
+.inp:hover:not(:disabled){border-color:var(--ash-border-strong)}
+/* Focus shows the cyan focus ring. */
+.inp:focus{border-color:var(--ash-focus-ring);box-shadow:0 0 0 3px rgba(37,182,209,.22)}
+.inp:disabled{background:var(--ash-surface-raised);color:var(--ash-text-body);cursor:not-allowed}
+.inp.big{font-size:18px;font-weight:var(--ash-fw-medium);letter-spacing:.09em;font-family:var(--ash-font-mono)}
+/* An error replaces the helper text and turns the border signal-negative. */
+.inp.err{border-color:var(--ash-signal-negative);box-shadow:0 0 0 3px rgba(212,69,63,.14)}
 select.inp{appearance:none;padding-right:32px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7f9e' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23808287' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 12px center}
 .fg{margin-bottom:14px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .row2>*,.row3>*{min-width:0}
-.hint{font-size:11.5px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
-.hint.bad{color:var(--red);font-weight:500}
-.hint.good{color:#07845f;font-weight:500}
-.note{font-size:11.5px;color:var(--muted);background:#f7fbfc;border:1px solid var(--line-s);
-  border-radius:9px;padding:10px 13px;line-height:1.6}
-.note.warn{background:rgba(217,138,31,.08);border-color:rgba(217,138,31,.3);color:#8a5a10}
-.note.bad{background:rgba(214,69,80,.07);border-color:rgba(214,69,80,.25);color:#a8323c}
-.note.good{background:rgba(11,177,131,.08);border-color:rgba(11,177,131,.28);color:#07845f}
+.hint{font-size:11.5px;color:var(--ash-text-body);margin-top:6px;overflow-wrap:anywhere}
+.hint.bad{color:var(--ash-text-negative);font-weight:var(--ash-fw-regular)}
+.hint.good{color:var(--ash-text-positive);font-weight:var(--ash-fw-regular)}
+/* Alert banner: tinted surface, matching rule, no coloured side bar. */
+.note{font-size:11.5px;color:var(--ash-text-body);background:var(--ash-surface-subtle);
+  border:1px solid var(--ash-border-subtle);border-radius:var(--ash-radius-md);padding:10px 13px;line-height:1.6}
+.note.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.3);color:var(--ash-text-warning)}
+.note.bad{background:var(--ash-surface-tint-negative);border-color:rgba(212,69,63,.25);color:var(--ash-text-negative)}
+.note.good{background:var(--ash-surface-tint-positive);border-color:var(--ash-green-tint-1);color:var(--ash-text-positive)}
 
 /* ---------- tables ---------- */
 .tw{overflow-x:auto}
 table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-table.tbl th{text-align:left;padding:9px 12px;font-size:9.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;background:#fafcfd}
-table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line-s);vertical-align:middle;white-space:nowrap}
-table.tbl tbody tr:hover{background:#fafcfd}
+table.tbl th{text-align:left;padding:9px 12px;font-size:10px;font-weight:var(--ash-fw-semibold);
+  letter-spacing:var(--ash-track-overline);text-transform:uppercase;color:var(--ash-text-body);
+  border-bottom:1px solid var(--ash-border-subtle);white-space:nowrap;background:var(--ash-surface-raised)}
+table.tbl td{padding:10px 12px;border-bottom:1px solid var(--ash-border-subtle);vertical-align:middle;white-space:nowrap}
+table.tbl tbody tr:hover{background:var(--ash-surface-subtle)}
+/* Striped, for the long scannable lists the design system calls out. */
+table.tbl.striped tbody tr:nth-child(even){background:var(--ash-surface-subtle)}
+table.tbl.striped tbody tr:nth-child(even):hover{background:var(--ash-cyan-tint-1)}
+/* P&L keeps its sign and colours by it — never colour alone. */
+table.tbl td.pos{color:var(--ash-text-positive)}
+table.tbl td.neg{color:var(--ash-text-negative)}
 table.tbl td.n,table.tbl th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
-table.tbl th.n{font-family:var(--sans)}
-.tbl-empty{padding:34px;text-align:center;color:var(--muted);font-size:12.5px}
+table.tbl th.n{font-family:var(--ash-font)}
+.tbl-empty{padding:34px;text-align:center;color:var(--ash-text-body);font-size:12.5px}
 
 /* ---------- margin meter ---------- */
-.mmeter{border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin-bottom:12px;background:#fbfdfe}
+.mmeter{border:1px solid var(--ash-border-subtle);border-radius:var(--ash-radius-md);
+  padding:10px 13px;margin-bottom:12px;background:var(--ash-surface-card)}
 .mmeter .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
-.mmeter .k{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.mmeter .v{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--navy)}
-.mmeter .track{height:7px;border-radius:4px;background:rgba(36,63,142,.09);overflow:hidden}
-.mmeter .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--navy),var(--cyan));transition:width .3s,background .3s}
-.mmeter.warn .fill{background:linear-gradient(90deg,var(--amber),#e8a33d)}
-.mmeter.over .fill{background:linear-gradient(90deg,var(--red),#e2707a)}
-.mmeter .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
-.mmeter .foot b{font-family:var(--mono);color:var(--ink);font-weight:600}
+.mmeter .k{font-size:10px;letter-spacing:var(--ash-track-overline);text-transform:uppercase;
+  color:var(--ash-text-body);font-weight:var(--ash-fw-semibold)}
+.mmeter .v{font-family:var(--ash-font-mono);font-size:15px;font-weight:600;color:var(--ash-brand-blue)}
+.mmeter .track{height:7px;border-radius:var(--ash-radius-pill);background:var(--ash-surface-tint-blue);
+  box-shadow:var(--ash-shadow-inset);overflow:hidden}
+.mmeter .fill{height:100%;border-radius:var(--ash-radius-pill);background:var(--ash-action-primary);
+  transition:width .3s,background .3s}
+.mmeter.warn .fill{background:var(--ash-signal-warning)}
+.mmeter.over .fill{background:var(--ash-signal-negative)}
+.mmeter .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ash-text-body);margin-top:6px}
+.mmeter .foot b{font-family:var(--ash-font-mono);color:var(--ash-text-strong);font-weight:600}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:9px}
-.toast>div{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;
-  padding:11px 15px;max-width:360px;box-shadow:var(--shadow);animation:drop .22s ease;position:relative}
-.toast>div.ok{border-left-color:var(--green)}
-.toast>div.bad{border-left-color:var(--red)}
-.toast>div.warn{border-left-color:var(--amber)}
-.toast b{display:block;font-size:13px;margin-bottom:2px;padding-right:18px}
-.toast p{margin:0;font-size:11.5px;color:var(--muted)}
+/* Tone carried by the tinted surface and a matching rule, the way the design
+   system draws it — the title states the fact, the line under it explains. */
+.toast>div{background:var(--ash-surface-card);border:1px solid var(--ash-border-subtle);
+  border-left:3px solid var(--ash-brand-cyan);border-radius:var(--ash-radius-md);
+  padding:11px 15px;max-width:360px;box-shadow:var(--ash-shadow-lg);animation:drop .22s ease;position:relative}
+.toast>div.ok{border-left-color:var(--ash-signal-positive);background:var(--ash-surface-tint-positive);
+  border-color:var(--ash-green-tint-1)}
+.toast>div.bad{border-left-color:var(--ash-signal-negative);background:var(--ash-surface-tint-negative);
+  border-color:rgba(212,69,63,.25)}
+.toast>div.warn{border-left-color:var(--ash-signal-warning);background:var(--ash-surface-tint-warning);
+  border-color:rgba(232,161,58,.3)}
+.toast b{display:block;font-size:13px;font-weight:var(--ash-fw-medium);color:var(--ash-text-strong);
+  margin-bottom:2px;padding-right:18px}
+.toast p{margin:0;font-size:11.5px;color:var(--ash-text-body)}
 .toast p+p{margin-top:5px}
-.toast p.line{color:var(--ink);font-size:12px}
+.toast p.line{color:var(--ash-text-strong);font-size:12px}
 .toast>div.ok{border-left-color:var(--green)}
 .toast>div.wide{max-width:420px}
 /* Close, not Dismiss - and a target big enough to hit without aiming. */
 .toast .tx{position:absolute;top:4px;right:6px;width:22px;height:22px;line-height:1;
-  border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;border-radius:6px}
-.toast .tx:hover{background:var(--wash,#f1f5f9);color:var(--ink)}
+  border:0;background:none;color:var(--ash-text-body);font-size:17px;cursor:pointer;border-radius:var(--ash-radius-sm)}
+.toast .tx:hover{background:var(--ash-surface-raised);color:var(--ash-text-strong)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* ============================================================ touch devices ==
@@ -223,8 +488,8 @@ table.tbl th.n{font-family:var(--sans)}
   table.stack thead, table.stack tfoot { display: none; }
   table.stack { min-width: 0 !important; font-size: 13px; }
   table.stack tr {
-    border: 1px solid var(--line); border-radius: 10px;
-    padding: 11px 13px; margin: 0 0 10px; background: #fff;
+    border: 1px solid var(--ash-border-subtle); border-radius: var(--ash-radius-md);
+    padding: 11px 13px; margin: 0 0 10px; background: var(--ash-surface-card);
   }
   table.stack td {
     border: 0; padding: 3px 0; text-align: left !important;
@@ -232,13 +497,13 @@ table.tbl th.n{font-family:var(--sans)}
   }
   table.stack td::before {
     content: attr(data-label);
-    color: var(--muted); font-size: 11px; text-transform: uppercase;
+    color: var(--ash-text-body); font-size: 11px; text-transform: uppercase;
     letter-spacing: .04em; flex: 0 0 auto;
   }
   /* A cell with no label is a heading or an action row: it gets the full width. */
   table.stack td:not([data-label])::before { content: none; }
   table.stack td.rowhead { display: block; padding-bottom: 7px; margin-bottom: 5px;
-    border-bottom: 1px solid var(--hair, #eef1f5); font-size: 14px; }
+    border-bottom: 1px solid var(--ash-border-subtle); font-size: 14px; }
   /* The row's actions, side by side and thumb-sized, rather than two full-width
      buttons on two lines. */
   table.stack td.act { display: flex; gap: 8px; padding-top: 10px; text-align: left !important; }
