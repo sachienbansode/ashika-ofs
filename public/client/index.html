@@ -44,7 +44,7 @@
       <!-- step 1 -->
       <form id="paneDetails" novalidate>
         <div class="fg">
-          <label class="fl" for="idInput">Client Code or Mobile Number or Email</label>
+          <label class="fl" for="idInput">Client code, mobile number or email</label>
           <div class="field">
             <input id="idInput" class="inp" placeholder="ASH1001   ·   9820011234   ·   you@example.com"
                    autocomplete="username" spellcheck="false" enterkeyhint="send"
@@ -59,7 +59,7 @@
           <span class="lbl">Send code</span>
         </button>
         <div class="note" style="margin-top:14px">
-          <a href="#" id="rulesLink" style="font-weight:600">Read the bidding rules</a> before you bid.<br>
+          <a href="#" id="rulesLink" style="font-weight:500">Read the bidding rules</a> before you bid.<br>
           We send a one-time code to <b>both</b> your registered email and mobile.
           Ashika will never ask you for this code by phone or message.
         </div>
@@ -133,7 +133,7 @@
 
       <div style="margin-top:18px;padding-top:15px;border-top:1px solid var(--line-s);
                   display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:11px;color:var(--muted)">Not a client? Call your relationship manager.</span>
+        <span style="font-size:10px;color:var(--muted)">Not a client? Call your relationship manager.</span>
         <a class="btn-lnk" href="/backoffice" style="text-decoration:none">BackOffice</a>
       </div>
     </div>
@@ -233,13 +233,10 @@
     </div>
 
     <div class="card">
-      <div class="card-h"><h3 id="bidsTitle">My bids</h3><span class="sub" id="marginSummary"></span></div>
+      <div class="card-h"><h3 id="bidsTitle">My bids</h3><span class="sub" id="marginSummary"></span>
+        <button class="btn btn-o btn-sm hd-act" id="bidsCsv" disabled>Download CSV</button></div>
       <div class="card-b" style="padding-bottom:0">
-        <div class="bar">
-          <span class="tag" id="bidsCount"></span>
-          <div class="sp"></div>
-          <button class="btn btn-o btn-sm" id="bidsCsv">Download CSV</button>
-        </div>
+        <div class="bar"><span class="tag" id="bidsCount"></span></div>
       </div>
       <div class="tw"><table class="tbl stack" id="myBidsTbl"></table></div>
       <div class="bar" id="bidsPager" style="padding:0 16px 14px"></div>

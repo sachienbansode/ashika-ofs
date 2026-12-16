@@ -766,7 +766,7 @@ function placePage(i, mine) {
       fact('Tick', inr(i.tick, 2)) +
       fact('Lot', inr(i.lot || 1, 0)) +
       (Number(i.discount_pct) ? fact('Retail discount', inr(i.discount_pct, 2) + '%') : '') +
-      fact('Closes', '<span style="font-size:11px">' +
+      fact('Closes', '<span style="font-size:10px">' +
         dt(closeOf(i, retOpen ? 'Retail' : 'HNI')) + '</span>') +
     '</div>' +
     '<div class="cp-row">' +
@@ -1481,8 +1481,14 @@ async function loadBids(offset) {
     var b = d.bids || [];
     var from = BIDS_PAGE.total ? BIDS_PAGE.offset + 1 : 0;
     var to = Math.min(BIDS_PAGE.offset + BIDS_PAGE.limit, BIDS_PAGE.total);
+    /* One empty state per screen. The table already says "You have not placed a
+       bid yet"; a second "no bids yet" chip above it said the same thing twice. */
     $('#bidsCount').textContent = BIDS_PAGE.total
-      ? from + '–' + to + ' of ' + BIDS_PAGE.total + ' bid(s)' : 'no bids yet';
+      ? from + '–' + to + ' of ' + BIDS_PAGE.total + ' bid(s)' : '';
+    $('#bidsCount').classList.toggle('hide', !BIDS_PAGE.total);
+    /* Nothing to download until there is a bid, and the button says so rather
+       than waiting to be pressed and then complaining. */
+    $('#bidsCsv').disabled = !b.length;
 
     $('#myBidsTbl').innerHTML = b.length ? (
       '<thead><tr><th>Ref</th><th class="hide-stack">Scrip</th>' +
@@ -1601,7 +1607,7 @@ async function loadAllotments() {
       '<th class="n">Value</th><th>Date</th></tr></thead><tbody>' +
       a.map(function (x) {
         return '<tr><td class="rowhead"><b>' + esc(x.symbol || '') + '</b><br>' +
-          '<span class="cd" style="font-size:11px;color:var(--muted)">' + esc(x.company || '') + '</span></td>' +
+          '<span class="cd" style="font-size:10px;color:var(--muted)">' + esc(x.company || '') + '</span></td>' +
           '<td class="n" data-label="Allotted">' + inr(x.allot_qty, 0) + '</td>' +
           '<td class="n" data-label="Price">' + (x.allot_price == null ? '—' : inr(x.allot_price, 2)) + '</td>' +
           '<td class="n" data-label="Value">' + inr(x.allot_value, 0) + '</td>' +

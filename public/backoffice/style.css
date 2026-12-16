@@ -6,39 +6,37 @@ header.top img{height:34px;width:auto;display:block}
 header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--white);
   border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:20;
   box-shadow:var(--shadow-s)}
-.brand{font-weight:var(--ash-fw-semibold);font-size:13px;letter-spacing:var(--ash-track-overline);
+.brand{font-weight:var(--ash-fw-medium);font-size:12px;letter-spacing:var(--ash-track-overline);
   text-transform:uppercase;color:var(--ash-brand-blue)}
 .brand span{color:var(--ash-brand-green)}
 .top .sp{flex:1}
-.clock{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.who{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.3}
-.who b{color:var(--ink);display:block;font-size:13px}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.who{font-size:12px;color:var(--muted);text-align:right;line-height:1.3}
+.who b{color:var(--ink);display:block;font-size:12px}
 
 /* ---------- tabs ---------- */
-nav.tabs{display:flex;gap:4px;padding:14px 20px 0;background:transparent}
-nav.tabs button{position:relative;border:0;background:transparent;padding:8px 16px;
-  border-radius:var(--ash-radius-md) var(--ash-radius-md) 0 0;
-  font-size:12.5px;font-weight:var(--ash-fw-medium);color:var(--ash-text-secondary);transition:.16s}
+nav.tabs{display:flex;gap:4px;padding:14px 20px 10px;background:transparent}
+nav.tabs button{border:0;background:transparent;padding:8px 16px;border-radius:var(--ash-radius-pill);
+  font-size:var(--ash-fs-12);font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
 nav.tabs button:hover{color:var(--ash-brand-blue)}
-nav.tabs button.on{background:var(--ash-surface-card);color:var(--ash-brand-blue);box-shadow:var(--ash-shadow-xs)}
-nav.tabs button.on::after{content:'';position:absolute;left:16px;right:16px;top:0;
-  height:2.5px;border-radius:var(--ash-radius-pill);background:var(--ash-brand-green)}
+nav.tabs button.on{background:var(--ash-action-accent);color:var(--ash-text-on-brand);box-shadow:none}
+nav.tabs button.on:hover{background:var(--ash-action-accent-hover);color:var(--ash-text-on-brand)}
 
 main{padding:0 20px 48px}
-section.pane{background:var(--white);border:1px solid var(--line);border-radius:0 var(--ash-radius-lg) var(--ash-radius-lg) var(--ash-radius-lg);
+section.pane{background:var(--white);border:1px solid var(--line);border-radius:var(--ash-radius-lg);
   padding:18px;box-shadow:var(--shadow-s)}
 
 /* ---------- KPI row ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--ash-surface-raised);border:1px solid var(--line);border-radius:var(--ash-radius-md);padding:13px 15px}
-.kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:var(--ash-track-overline);
-  color:var(--ash-text-secondary);font-weight:var(--ash-fw-semibold)}
-.kpi .v{font-size:22px;font-weight:600;font-family:var(--mono);font-variant-numeric:tabular-nums;
+.kpi .k{font-size:10px;letter-spacing:var(--ash-track-overline);
+  color:var(--ash-text-secondary);font-weight:var(--ash-fw-medium)}
+.kpi .v{font-size:16px;font-weight:500;font-family:var(--mono);font-variant-numeric:tabular-nums;
   color:var(--navy);margin-top:3px}
-.kpi .s{font-size:11.5px;color:var(--muted)}
+.kpi .s{font-size:12px;color:var(--muted)}
 
-h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);
-  font-weight:600;margin:24px 0 11px}
+h2.sec{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);
+  font-weight:500;margin:24px 0 11px}
 
 /* ---------- issue cards ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:13px}
@@ -48,9 +46,9 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
 .card select,.card input{max-width:100%}
 .card:hover{border-color:rgba(23,180,185,.45)}
 .card .hd{display:flex;align-items:flex-start;gap:10px}
-.card .sym{font-weight:600;font-size:16px;color:var(--navy)}
+.card .sym{font-weight:500;font-size:16px;color:var(--navy)}
 .card .co{font-size:12px;color:var(--muted)}
-.card .isin{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px}
+.card .isin{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px}
 
 /* min-width:0 everywhere below is load-bearing, not tidying. A grid item defaults
    to min-width:auto, so a <select> holding "SYMBOL - Some Long Company Ltd" makes
@@ -60,8 +58,8 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
   background:var(--line-s);border:1px solid var(--line-s);border-radius:var(--ash-radius-md);overflow:hidden}
 .f{background:var(--ash-surface-card);padding:9px 12px;min-width:0}
 .f input,.f select,.f textarea{width:100%;max-width:100%;min-width:0}
-.f .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:600}
-.f .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;margin-top:2px}
+.f .k{font-size:10px;letter-spacing:.11em;color:var(--muted);font-weight:500}
+.f .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;font-size:12px;margin-top:2px}
 .f input,.f select{margin-top:4px}
 
 .split{display:flex;height:7px;border-radius:var(--ash-radius-pill);overflow:hidden;
@@ -69,8 +67,8 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
 .split i{display:block;height:100%}
 .split i.r{background:var(--ash-brand-green)}
 .split i.h{background:var(--ash-brand-blue)}
-.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
-.legend b{font-weight:600;color:var(--ink);font-family:var(--mono)}
+.legend{display:flex;gap:14px;font-size:10px;color:var(--muted);margin-top:7px;flex-wrap:wrap}
+.legend b{font-weight:500;color:var(--ink);font-family:var(--mono)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .dot.r{background:var(--green)} .dot.h{background:var(--navy)}
 /* ------------------------------------------------------------- countdown ----
@@ -82,37 +80,37 @@ h2.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(
    thing for next week or a thing for the next ten minutes. */
 .cdn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:12px;
   padding:9px 12px;border-radius:var(--ash-radius-md);border:1px solid var(--hair);background:var(--ash-surface-raised)}
-.cdn .cd-leg{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;
+.cdn .cd-leg{font-size:10px;letter-spacing:.1em;font-weight:500;
   color:var(--muted);flex:1 1 100%}
-.cdn .cd-val{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--navy);
+.cdn .cd-val{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--navy);
   font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.cdn .cd-sub{font-size:11px;color:var(--muted)}
+.cdn .cd-sub{font-size:10px;color:var(--muted)}
 .cdn.soon{background:rgba(217,138,31,.08);border-color:rgba(217,138,31,.3)}
 .cdn.soon .cd-val{color:var(--ash-text-warning)}
 .cdn.urgent{background:rgba(214,69,80,.08);border-color:rgba(214,69,80,.32)}
 .cdn.urgent .cd-val{color:var(--red)}
 .cdn.over{background:var(--ash-surface-raised)}
-.cdn.over .cd-val{color:var(--muted);font-size:13px}
+.cdn.over .cd-val{color:var(--muted);font-size:12px}
 
 /* The desk's own day, which is a different thing from the exchange's window and
    is what actually stops a bid at the cut-off. */
-.cdn-desk{margin-top:8px;padding:9px 12px;border-radius:var(--ash-radius-md);font-size:11.5px;line-height:1.5}
+.cdn-desk{margin-top:8px;padding:9px 12px;border-radius:var(--ash-radius-md);font-size:12px;line-height:1.5}
 .cdn-desk.shut{background:rgba(214,69,80,.07);border:1px solid rgba(214,69,80,.28);
   color:var(--ash-text-negative)}
-.cd-why{display:block;flex:1 1 100%;margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+.cd-why{display:block;flex:1 1 100%;margin:2px 0 0;font-size:10px;color:var(--muted);line-height:1.5}
 
 /* ---------- controls ---------- */
 .bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
 input[type=text],input[type=number],input[type=datetime-local],input[type=email],select{
   padding:9px 12px;border:1px solid var(--ash-border-default);border-radius:var(--ash-radius-sm);
-  background:var(--ash-surface-card);font-family:inherit;font-weight:var(--ash-fw-regular);font-size:13px;
+  background:var(--ash-surface-card);font-family:inherit;font-weight:var(--ash-fw-regular);font-size:12px;
   color:var(--ash-text-strong);outline:none;transition:.15s}
 input:focus,select:focus{border-color:var(--ash-focus-ring);background:var(--ash-surface-card);
   box-shadow:0 0 0 3px rgba(37,182,209,.22)}
 input[type=number],input.m{font-family:var(--mono)}
 
 button.btn{background:var(--ash-action-primary);border:1px solid transparent;color:var(--ash-text-on-brand);
-  padding:9px 18px;border-radius:var(--ash-radius-pill);font-weight:var(--ash-fw-medium);font-size:13px;
+  padding:9px 18px;border-radius:var(--ash-radius-pill);font-weight:var(--ash-fw-medium);font-size:12px;
   transition:.16s;box-shadow:var(--ash-shadow-sm)}
 button.btn:not(:disabled):hover{background:var(--ash-action-primary-hover);box-shadow:var(--ash-shadow-md)}
 button.btn:not(:disabled):active{background:var(--ash-action-primary-active)}
@@ -128,59 +126,58 @@ button.btn.warn:not(:disabled):hover{background:var(--ash-surface-tint-negative)
 button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 button.mini{background:var(--ash-surface-card);border:1px solid var(--ash-border-default);
   color:var(--ash-text-body);border-radius:var(--ash-radius-pill);
-  padding:5px 12px;font-size:11.5px;font-weight:var(--ash-fw-medium);transition:.14s}
+  padding:5px 12px;font-size:12px;font-weight:var(--ash-fw-medium);transition:.14s}
 button.mini:hover{border-color:var(--ash-border-brand);color:var(--ash-brand-blue);background:var(--ash-surface-subtle)}
 
 /* ---------- tables ---------- */
 .wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:var(--ash-track-overline);color:var(--ash-text-secondary);
-  font-weight:600;background:var(--ash-surface-raised);border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-size:10px;letter-spacing:var(--ash-track-overline);color:var(--ash-text-secondary);
+  font-weight:500;background:var(--ash-surface-raised);border-bottom:1px solid var(--line);padding:9px 12px;white-space:nowrap}
 td{border-bottom:1px solid var(--line-s);padding:10px 12px;vertical-align:middle}
 td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
 th.n{font-family:var(--sans)}
 td.m{font-family:var(--mono);font-size:12px}
 tbody tr:hover{background:var(--ash-surface-raised)}
-.empty{color:var(--muted);text-align:center;padding:30px;font-size:12.5px}
+.empty{color:var(--muted);text-align:center;padding:30px;font-size:12px}
 
 /* ---------- chips & statuses ---------- */
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--ash-radius-pill);
-  font-size:11px;font-weight:600;border:0}
+  font-size:10px;font-weight:500;border:0}
 .chip.open{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
 .chip.soon{background:var(--ash-surface-tint-warning);color:var(--ash-text-warning)}
 .chip.closed{background:var(--ash-surface-muted);color:var(--ash-text-body)}
-.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 9px;
+.tag{display:inline-flex;align-items:center;font-size:10px;font-weight:500;padding:2px 9px;
   border-radius:var(--ash-radius-pill);background:var(--ash-surface-raised);color:var(--muted)}
 .tag.ret{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
 .tag.hni{background:var(--ash-surface-tint-blue);color:var(--ash-brand-blue)}
-.st{font-size:11px;font-weight:600}
+.st{font-size:10px;font-weight:500}
 .st.live{color:var(--ash-text-positive)} .st.mod{color:var(--amber)} .st.rej{color:var(--red)}
 .st.canc{color:var(--muted);text-decoration:line-through}
 /* The offer closed over this bid: it stands, it is simply not live any more. Grey
    rather than struck through — nothing was withdrawn. */
 .st.done{color:var(--muted)}
 
-.note{font-size:12px;color:var(--muted);background:var(--ash-surface-raised);border:1px solid var(--line-s);
-  border-left:3px solid var(--amber);border-radius:var(--ash-radius-sm);padding:11px 14px;margin:12px 0;line-height:1.6}
-.note code{font-family:var(--mono);font-size:11.5px;background:var(--ash-surface-subtle);padding:1px 5px;border-radius:var(--ash-radius-xs)}
+.note{margin:12px 0}
+.note code{font-family:var(--mono);font-size:12px;background:var(--ash-surface-subtle);padding:1px 5px;border-radius:var(--ash-radius-xs)}
 
 /* ---------- sign-in gate ---------- */
 #gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
   background:var(--paper);padding:24px}
 #gate .box{max-width:460px;background:var(--ash-surface-card);border:1px solid var(--line);border-radius:var(--ash-radius-lg);
   padding:30px;box-shadow:var(--shadow)}
-#gate h1{font-size:18px;margin:0 0 8px;color:var(--navy)}
+#gate h1{font-size:16px;margin:0 0 8px;color:var(--navy)}
 #gate p{color:var(--muted);margin:0 0 18px;line-height:1.6}
-#gate .why{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line-s);padding-top:14px;margin-top:18px}
+#gate .why{font-size:12px;color:var(--muted);border-top:1px solid var(--line-s);padding-top:14px;margin-top:18px}
 #gate a.btn{display:inline-block;text-decoration:none}
 
 /* ---------------- exchange pull ---------------- */
-.pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-right:12px}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;margin-right:12px}
 .pick input{accent-color:var(--navy)}
 
 .sync-prog{margin:14px 0;padding:14px 16px;background:var(--white);border:1px solid var(--line);
   border-radius:var(--r);box-shadow:var(--shadow-s)}
-.sync-prog .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;font-size:13px}
+.sync-prog .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;font-size:12px}
 .sync-prog .head span{font-family:var(--mono);color:var(--muted)}
 .sync-prog .track{height:7px;border-radius:var(--ash-radius-pill);background:var(--ash-surface-tint-blue);
   box-shadow:var(--ash-shadow-inset);overflow:hidden}
@@ -189,9 +186,9 @@ tbody tr:hover{background:var(--ash-surface-raised)}
 .sync-prog .log{margin-top:12px;max-height:230px;overflow:auto;font-size:12px;line-height:1.65}
 .sync-prog .log div{display:flex;gap:9px;padding:3px 0;border-bottom:1px solid var(--line-s)}
 .sync-prog .log div:last-child{border-bottom:0}
-.sync-prog .log .ex{flex:0 0 42px;font-weight:600;color:var(--navy)}
+.sync-prog .log .ex{flex:0 0 42px;font-weight:500;color:var(--navy)}
 .sync-prog .log .ms{flex:1;color:var(--ink)}
-.sync-prog .log .out{flex:0 0 auto;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px}
+.sync-prog .log .out{flex:0 0 auto;font-size:10px;font-weight:500;padding:1px 8px;border-radius:99px}
 .sync-prog .log .out.ok{background:rgba(11,177,131,.13);color:var(--ash-text-positive)}
 .sync-prog .log .out.bad{background:rgba(214,69,80,.11);color:var(--red)}
 .sync-prog .log .out.warn{background:rgba(217,138,31,.14);color:var(--amber)}
@@ -200,19 +197,19 @@ tbody tr:hover{background:var(--ash-surface-raised)}
 .sync-cards{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sync-card{flex:1 1 240px;padding:14px 16px;background:var(--white);border:1px solid var(--line);
   border-radius:var(--r);box-shadow:var(--shadow-s)}
-.sync-card h3{font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.sync-card h3{font-size:12px;display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .sync-card .figs{display:flex;gap:16px;flex-wrap:wrap}
-.sync-card .fig b{display:block;font-family:var(--mono);font-size:19px;line-height:1.2}
-.sync-card .fig span{font-size:11px;color:var(--muted)}
+.sync-card .fig b{display:block;font-family:var(--mono);font-size:16px;line-height:1.2}
+.sync-card .fig span{font-size:10px;color:var(--muted)}
 .sync-card .why{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6}
 
 .sync-sched{margin:14px 0;padding:4px 16px 16px;background:var(--white);border:1px solid var(--line);
   border-radius:var(--r);box-shadow:var(--shadow-s)}
 .sync-sched .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
-.sync-sched label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600}
+.sync-sched label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500}
 .sync-sched label span{color:var(--muted);font-weight:500}
 .sync-sched .btn{margin:0}
-td.sm{font-size:11.5px;color:var(--muted);max-width:280px}
+td.sm{font-size:12px;color:var(--muted);max-width:280px}
 /* ---- expandable detail directly under a table row ---- */
 tr.rowdet > td{padding:0 !important;background:var(--ash-surface-raised);border-bottom:1px solid var(--line)}
 .rowdet-in{padding:14px 16px}
@@ -223,7 +220,7 @@ tr.rowdet > td{padding:0 !important;background:var(--ash-surface-raised);border-
 
 /* ---- circular queue ---- */
 .badge{display:inline-block;min-width:17px;padding:1px 5px;margin-left:5px;border-radius:99px;
-  background:var(--red);color:var(--ash-text-on-brand);font-size:10px;font-weight:700;line-height:1.5;text-align:center}
+  background:var(--red);color:var(--ash-text-on-brand);font-size:10px;font-weight:500;line-height:1.5;text-align:center}
 .conf{display:inline-block;width:34px;height:5px;border-radius:99px;background:var(--line-s);overflow:hidden;vertical-align:middle}
 .conf i{display:block;height:100%;background:var(--teal)}
 
@@ -248,15 +245,14 @@ tr.rowdet > td{padding:0 !important;background:var(--ash-surface-raised);border-
 }
 
 /* ---------------------------------------------------------------- typography */
-h2.sec{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:var(--ash-fw-semibold);
+h2.sec{display:flex;align-items:center;gap:11px;font-size:10px;font-weight:var(--ash-fw-medium);
   letter-spacing:var(--ash-track-overline);text-transform:uppercase;color:var(--ash-brand-green);margin:22px 0 11px}
 h2.sec:first-child{margin-top:0}
 h2.sec::after{content:'';flex:1;height:1px;background:var(--hair)}
 
-.f .k{display:block;font-size:9.5px;font-weight:600;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ash-text-secondary);line-height:1.4}
-.f .v{font-size:14px;font-weight:600;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
-td.sm,.sub{font-size:11.5px;color:var(--muted)}
+.f .k{display:block;font-size:10px;font-weight:500;letter-spacing:.12em;color:var(--ash-text-secondary);line-height:1.4}
+.f .v{font-size:14px;font-weight:500;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
+td.sm,.sub{font-size:12px;color:var(--muted)}
 
 /* ------------------------------------------------------------------ surfaces */
 section.pane,.card,.kpi,.sync-prog,.sync-card,.sync-sched{border-color:var(--edge)}
@@ -270,7 +266,7 @@ section.pane,.card,.kpi,.sync-prog,.sync-card,.sync-sched{border-color:var(--edg
    obviously wrong. */
 input[type=text],input[type=number],input[type=datetime-local],input[type=email],
 input[type=url],input[type=date],select{
-  height:var(--ctl);padding:0 12px;font-size:13px;line-height:normal;
+  height:var(--ctl);padding:0 12px;font-size:12px;line-height:normal;
   border:1px solid var(--edge);border-radius:var(--ash-radius-sm);background:var(--ash-surface-raised);color:var(--ink)}
 select{padding-right:30px;appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236b7f9e' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
@@ -283,7 +279,7 @@ input:disabled,select:disabled{background:var(--ash-surface-raised);color:var(--
 /* A button has to look like something you press: a real edge, a little lift off
    the page, and a press that moves. Without those a full-width primary reads as
    a coloured band and a ghost reads as an empty input. */
-button.btn{height:var(--ctl);padding:0 20px;font-size:13px;font-weight:var(--ash-fw-medium);
+button.btn{height:var(--ctl);padding:0 20px;font-size:12px;font-weight:var(--ash-fw-medium);
   border-radius:var(--ash-radius-pill);box-shadow:var(--ash-shadow-sm)}
 button.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:var(--ash-shadow-md)}
 button.btn:not(:disabled):active{transform:translateY(1px);box-shadow:var(--ash-shadow-xs)}
@@ -300,7 +296,7 @@ button.mini:not(:disabled):active{transform:translateY(1px);box-shadow:none}
 button.btn:disabled,button.btn[disabled]{background:var(--ash-surface-raised) !important;color:var(--ash-text-body) !important;
   border-color:var(--ash-border-default) !important;box-shadow:none !important;filter:none !important;
   transform:none !important;opacity:1;cursor:not-allowed}
-button.mini{height:30px;padding:0 13px;font-size:11.5px;font-weight:var(--ash-fw-medium);border-radius:var(--ash-radius-pill);
+button.mini{height:30px;padding:0 13px;font-size:12px;font-weight:var(--ash-fw-medium);border-radius:var(--ash-radius-pill);
   background:var(--ash-surface-card);border:1px solid var(--edge);color:var(--ash-text-body);box-shadow:var(--ash-shadow-xs)}
 button.mini:hover:not(:disabled){border-color:var(--teal);color:var(--navy);background:var(--ash-surface-raised)}
 button.mini:active:not(:disabled){transform:translateY(1px)}
@@ -322,13 +318,13 @@ button.mini:disabled{opacity:.5;cursor:not-allowed}
 
 /* ---------------------------------------------------------------- tables */
 th{background:var(--ash-surface-raised);border-bottom:1px solid var(--edge);color:var(--ash-text-secondary);
-  font-size:9.5px;letter-spacing:.11em;padding:10px 12px}
-td{border-bottom:1px solid var(--hair);padding:11px 12px;font-size:13px}
+  font-size:10px;letter-spacing:.11em;padding:10px 12px}
+td{border-bottom:1px solid var(--hair);padding:11px 12px;font-size:12px}
 tbody tr:last-child td{border-bottom:0}
 tbody tr{transition:background .12s}
 tbody tr:hover{background:var(--tint)}
-td.n{font-weight:600;color:var(--ink)}
-td b{font-weight:600;color:var(--navy)}
+td.n{font-weight:500;color:var(--ink)}
+td b{font-weight:500;color:var(--navy)}
 .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* min-width:max-content stops a table ever wrapping, which is right for a book of
    short numeric columns and wrong for the issue master: it made the table wider
@@ -342,7 +338,7 @@ table.fit td.act{white-space:nowrap;text-align:right}
 table.fit td .sub{margin-top:3px;line-height:1.4}
 /* The two ends of a bidding window, stacked. The arrow marks the close so the
    pair still reads as one span and not as two unrelated timestamps. */
-.win{font-size:11.5px;white-space:nowrap;color:var(--ink)}
+.win{font-size:12px;white-space:nowrap;color:var(--ink)}
 .win.to{color:var(--muted)}
 .win.to::before{content:'→ ';color:var(--muted)}
 table.fit td.m{white-space:nowrap}
@@ -351,7 +347,7 @@ table.fit td.m{white-space:nowrap}
 table.fit td.sm{white-space:normal;word-break:break-word;max-width:420px}
 table.fit td .tag,table.fit td .chip{white-space:nowrap}
 @media (max-width:1100px){ .wrap table.fit{min-width:760px} }
-.empty{color:var(--muted);text-align:center;padding:34px 16px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:34px 16px;font-size:12px}
 
 /* ---------------------------------------------------------- chips and notes */
 .chip,.tag{border:1px solid transparent;letter-spacing:.02em;white-space:nowrap}
@@ -366,18 +362,14 @@ table.fit td .tag,table.fit td .chip{white-space:nowrap}
 #pbPrice[readonly],#pbPrice:read-only{background:var(--ash-surface-raised);color:var(--ink);cursor:default}
 /* The UCC field says what is wrong with the UCC, beside the UCC. */
 #pane-place .pb-row .f.bad input{border-color:var(--red);background:var(--ash-surface-tint-negative)}
-#pane-place .pb-row .f .fh.bad{color:var(--red);font-weight:600}
-#pane-place .pb-row .f .fh.warn{color:var(--ash-text-warning);font-weight:600}
+#pane-place .pb-row .f .fh.bad{color:var(--red);font-weight:500}
+#pane-place .pb-row .f .fh.warn{color:var(--ash-text-warning);font-weight:500}
 .tag{background:var(--ash-surface-raised);border-color:var(--hair)}
 .tag.ret{background:var(--ash-surface-tint-positive);border-color:var(--ash-green-tint-1)}
 .tag.hni{background:var(--ash-surface-tint-blue);border-color:var(--ash-border-brand-subtle)}
 
-.note{font-size:12.5px;line-height:1.65;border-color:var(--hair);border-left-width:3px;
-  padding:12px 15px;margin:12px 0}
-.note b{font-weight:600}
-.note.bad{border-left-color:var(--red)}
-.note.good{border-left-color:var(--green)}
-.note.warn{border-left-color:var(--amber)}
+.note{line-height:1.65;margin:12px 0}
+.note b{font-weight:var(--ash-fw-medium);color:inherit}
 
 /* ------------------------------------------------------------ row expander */
 tr.rowdet > td{background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-subtle));
@@ -392,14 +384,14 @@ tr.rowdet > td{background:linear-gradient(180deg,var(--ash-surface-raised),var(-
 .doc{display:flex;align-items:flex-start;gap:12px;padding:11px 13px;background:var(--ash-surface-card);
   border:1px solid var(--edge);border-radius:var(--ash-radius-md);margin-bottom:8px;transition:.14s}
 .doc:hover{border-color:rgba(23,180,185,.45);box-shadow:var(--shadow-s)}
-.doc .ic{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+.doc .ic{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;
   padding:5px 7px;border-radius:var(--ash-radius-sm);background:rgba(36,63,142,.08);color:var(--navy)}
 .doc .tx{flex:1;min-width:0}
 .doc .tx a{text-decoration:none}
 .doc .tx a:hover b{text-decoration:underline}
-.doc .tx b{font-size:13px;color:var(--navy)}
+.doc .tx b{font-size:12px;color:var(--navy)}
 .doc .sub{margin-top:2px;word-break:break-word}
-.doc .sub.m{font-family:var(--mono);font-size:10.5px;opacity:.75}
+.doc .sub.m{font-family:var(--mono);font-size:10px;opacity:.75}
 
 /* ==========================================================================
    Layout. `.cards` used auto-FILL, which KEEPS empty tracks: on a 1900px screen
@@ -422,7 +414,7 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
 #pane-place .card .bar .btn{flex:0 0 auto;min-width:138px}
 .pb-actions{gap:10px 12px;align-items:center}
 /* .fh is only styled inside a .f, and these are direct children of the bar. */
-.pb-actions .fh{display:block;flex:1 1 100%;margin:2px 0 0;font-size:11px;line-height:1.5;
+.pb-actions .fh{display:block;flex:1 1 100%;margin:2px 0 0;font-size:10px;line-height:1.5;
   color:var(--muted);text-align:left}
 .pb-actions .fh:empty{display:none;margin:0}
 /* The suggestion explains what the button beside it would do, so it leads. */
@@ -437,7 +429,7 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
    ========================================================================== */
 @media (max-width:1100px){
   main{padding:0 14px 40px}
-  nav.tabs{padding:12px 14px 0}
+  nav.tabs{padding:12px 14px 8px}
   section.pane{padding:15px;border-radius:var(--r)}
 }
 
@@ -446,17 +438,17 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
 
 @media (max-width:820px){
   header.top{gap:10px;padding:10px 14px;position:static;flex-wrap:wrap}
-  header.top .clock{order:3;font-size:11.5px}
+  header.top .clock{order:3;font-size:12px}
   header.top .who{order:9;flex:1 1 100%;display:flex;align-items:baseline;gap:8px;
     text-align:left;border-top:1px solid var(--hair);padding-top:8px;margin-top:2px}
-  header.top .who b{display:inline;font-size:12.5px}
+  header.top .who b{display:inline;font-size:12px}
 
   nav.tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs button{flex:0 0 auto;padding:9px 14px}
 
   .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
-  .kpi .v{font-size:19px}
+  .kpi .v{font-size:16px}
   .cards{grid-template-columns:1fr}
 
   .bar input,.bar select{flex:1 1 190px;min-width:0}
@@ -471,7 +463,7 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
   .card{padding:14px}
   header.top{padding:9px 12px}
   header.top img{height:28px}
-  .brand{font-size:11.5px;letter-spacing:.1em}
+  .brand{font-size:12px;letter-spacing:.1em}
 
   /* 16px stops iOS zooming the page when a field takes focus. */
   input[type=text],input[type=number],input[type=datetime-local],input[type=email],
@@ -525,15 +517,15 @@ tbody tr[data-rowclick],tbody tr:has([data-detail]){cursor:pointer}
 
 /* ---- footer ---- */
 .app-foot{max-width:1560px;margin:26px auto 0;padding:16px 20px 30px;
-  border-top:1px solid var(--hair);font-size:11.5px;line-height:1.8;color:var(--muted);text-align:center}
+  border-top:1px solid var(--hair);font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
 .app-foot .copy{color:var(--ash-text-muted)}
 @media print{.app-foot{display:none}}
 
 /* ---- pagination ---- */
 .pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:11px 0 4px;
   font-size:12px;color:var(--muted)}
-.pager .range{font-weight:600;color:var(--ink)}
-.pager .of{font-family:var(--mono);font-size:11.5px;padding:0 4px}
+.pager .range{font-weight:500;color:var(--ink)}
+.pager .of{font-family:var(--mono);font-size:12px;padding:0 4px}
 .pager .sp{flex:1}
 @media (max-width:640px){
   .pager{gap:6px}
@@ -558,7 +550,7 @@ button.no-grant:hover{transform:none}
 /* Field hint under an input in the issue form — the CSV template documented these
    columns and the form did not, which is how discount % and the BSE scrip code
    went missing for anyone typing an issue in by hand. */
-.f .fh{display:block;margin-top:3px;font-size:10.5px;line-height:1.4;color:var(--muted)}
+.f .fh{display:block;margin-top:3px;font-size:10px;line-height:1.4;color:var(--muted)}
 
 /* The tab strip is a flex row with no wrap in the shared theme, so on a narrow
    window the last tabs — Exchange files, Bidding rules — get squeezed to nothing or
@@ -586,16 +578,16 @@ button.no-grant:hover{transform:none}
 th.off-file,td.off-file{background:rgba(18,110,130,.045);color:var(--muted)}
 th.off-file{font-style:normal}
 th.off-file-first,td.off-file-first{border-left:2px solid rgba(18,110,130,.28)}
-.off-file-note{padding:9px 12px;font-size:11.5px;line-height:1.6;color:var(--muted);
+.off-file-note{padding:9px 12px;font-size:12px;line-height:1.6;color:var(--muted);
   background:rgba(18,110,130,.035);white-space:normal}
 
 /* The read-only total on the bid form. Derived, never typed — so it must not look
    like somewhere to type. */
-#pbValue{background:var(--ash-surface-raised);color:var(--navy);font-weight:650;cursor:default}
+#pbValue{background:var(--ash-surface-raised);color:var(--navy);font-weight:500;cursor:default}
 
 /* A negative free margin is not a rounding artefact — it means live bids exceed the
    margin behind them, and it must not read as just another number. */
-td.n.neg{color:var(--red);font-weight:650}
+td.n.neg{color:var(--red);font-weight:500}
 
 /* Issue names are long — "COALINDIA — Coal India Ltd · Retail 03 Sep 15:15" — and a
    dropdown that clips them leaves the desk guessing which leg it picked. Let the
@@ -683,7 +675,7 @@ td.n.neg{color:var(--red);font-weight:650}
    container is white and each cell draws its own hairline instead, so the space
    after the last field is simply empty. */
 .place-side .grid2{background:var(--ash-surface-card)}
-.place-side .grid2 .f .v{font-size:12.5px;margin-top:2px}
+.place-side .grid2 .f .v{font-size:12px;margin-top:2px}
 .place-side .bar{margin-bottom:8px}
 
 /* Under ~1080px the side column is not a column any more — it stacks, and a
@@ -697,12 +689,12 @@ td.n.neg{color:var(--red);font-weight:650}
    and visibly not an input. */
 .pb-total{margin-top:12px;padding:10px 14px;border:1px solid var(--edge);border-radius:var(--ash-radius-md);
   background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-raised))}
-.pb-total .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
-  font-weight:600}
-.pb-total .v{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--navy);
+.pb-total .k{font-size:10px;letter-spacing:.11em;color:var(--muted);
+  font-weight:500}
+.pb-total .v{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--navy);
   line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums;word-break:break-word}
-.pb-total .v.muted{font-size:13px;font-weight:500;color:var(--muted)}
-.pb-total .fh{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+.pb-total .v.muted{font-size:12px;font-weight:500;color:var(--muted)}
+.pb-total .fh{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
 
 /* Wrap rather than clip. A truncated window or client name is the one thing on this
    screen nobody can afford to misread. */
@@ -717,13 +709,13 @@ td.n.neg{color:var(--red);font-weight:650}
 /* A tag that is telling you something is not normal — a paused refresh, a pinned
    date. Grey would be a whisper, and the last time it whispered it read as a bug. */
 .tag.warn-tag{background:rgba(217,138,31,.14);border-color:rgba(217,138,31,.35);
-  color:var(--amber);font-weight:650}
+  color:var(--amber);font-weight:500}
 
 /* The book in one line, under the KPI row. */
-.legend.sumline{margin:-4px 0 14px;gap:18px;flex-wrap:wrap;font-size:12.5px}
-.legend.win{flex-wrap:wrap;gap:4px 14px;font-size:11px;line-height:1.5}
-.legend.win b{font-weight:600}
-.tag.ok-tag{background:rgba(6,118,71,.12);border-color:rgba(6,118,71,.3);color:var(--ash-text-positive);font-weight:650}
+.legend.sumline{margin:-4px 0 14px;gap:18px;flex-wrap:wrap;font-size:12px}
+.legend.win{flex-wrap:wrap;gap:4px 14px;font-size:10px;line-height:1.5}
+.legend.win b{font-weight:500}
+.tag.ok-tag{background:rgba(6,118,71,.12);border-color:rgba(6,118,71,.3);color:var(--ash-text-positive);font-weight:500}
 
 /* ------------------------------------------------------------- bid book totals --
    The exchange allots Retail and Non-Retail separately, against separate reserved
@@ -734,17 +726,17 @@ td.n.neg{color:var(--red);font-weight:650}
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .totals .tot{border:1px solid var(--line);border-radius:var(--ash-radius-md);padding:11px 13px;background:var(--ash-surface-card);
   border-left-width:3px}
-.totals .tot .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.totals .tot .n{font-size:12.5px;color:var(--muted);margin-top:4px}
-.totals .tot .q{font-family:var(--mono);font-size:12.5px;color:var(--navy);margin-top:2px}
-.totals .tot .v{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--navy);margin-top:3px}
+.totals .tot .k{font-size:10px;letter-spacing:.05em;color:var(--muted)}
+.totals .tot .n{font-size:12px;color:var(--muted);margin-top:4px}
+.totals .tot .q{font-family:var(--mono);font-size:12px;color:var(--navy);margin-top:2px}
+.totals .tot .v{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--navy);margin-top:3px}
 .totals .tot.r{border-left-color:var(--red)}
 .totals .tot.h{border-left-color:var(--navy)}
 .totals .tot.t{border-left-color:var(--teal);background:linear-gradient(180deg,var(--ash-surface-raised),var(--ash-surface-card))}
 .totals .tot.d{border-left-color:var(--line-s);opacity:.75}
 
 /* The per-page subtotal under the table: clearly a subtotal, not the book. */
-#bookTbl tfoot td{background:var(--ash-surface-raised);font-weight:650;color:var(--muted);border-top:2px solid var(--line)}
+#bookTbl tfoot td{background:var(--ash-surface-raised);font-weight:500;color:var(--muted);border-top:2px solid var(--line)}
 #bookTbl tfoot td.n{font-family:var(--mono);color:var(--navy)}
 
 /* Modify and Cancel sit in the last column, which is the first thing a horizontal
@@ -760,8 +752,8 @@ td.n.neg{color:var(--red);font-weight:650}
 /* Client-wise margin. Free margin below zero is not a styling flourish: it means
    live bids already exceed the margin behind them, and it has to be findable by eye
    in a column of figures. */
-.mg-neg{color:var(--red);font-weight:650}
-.mg-pos{color:var(--green);font-weight:650}
+.mg-neg{color:var(--red);font-weight:500}
+.mg-pos{color:var(--green);font-weight:500}
 #clTotals .tag{font-weight:500}
 
 /* ======================================================== the phone layout ===
@@ -785,7 +777,7 @@ td.n.neg{color:var(--red);font-weight:650}
     border-bottom: 1px solid var(--line);
   }
   header.top img { height: 26px; }
-  header.top .brand { font-size: 11px; letter-spacing: .09em; white-space: nowrap; }
+  header.top .brand { font-size:10px; letter-spacing: .09em; white-space: nowrap; }
   /* Everything else is in the sheet. The elements are MOVED there, not hidden and
      duplicated, so there is only ever one of each control. */
   header.top .clock,
@@ -817,9 +809,9 @@ td.n.neg{color:var(--red);font-weight:650}
     max-height: calc(100vh - 54px - env(safe-area-inset-top)); overflow-y: auto;
   }
   .topsheet[hidden] { display: none; }
-  .topsheet .who { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .topsheet .who { display: flex; flex-direction: column; gap: 2px; font-size:12px; }
   .topsheet .clock,
-  .topsheet #refreshNote { font-size: 12px; color: var(--muted); }
+  .topsheet #refreshNote { font-size:12px; color: var(--muted); }
   .topsheet #btnRefresh,
   .topsheet #btnSignOut,
   .topsheet #autoRefresh { width: 100%; min-height: 44px; }
@@ -844,7 +836,7 @@ td.n.neg{color:var(--red);font-weight:650}
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; padding: 8px 2px 7px; min-height: 56px;
     border: 0; background: transparent; cursor: pointer;
-    color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: .01em;
+    color: var(--muted); font-size:10px; font-weight:500; letter-spacing: .01em;
     -webkit-tap-highlight-color: transparent;
   }
   .tabbar button svg { width: 21px; height: 21px; stroke: currentColor; fill: none;
@@ -855,7 +847,7 @@ td.n.neg{color:var(--red);font-weight:650}
 
   /* The bar sits over the page, so the page has to end above it. */
   main { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-  .app-foot { padding-bottom: calc(74px + env(safe-area-inset-bottom)); font-size: 10.5px; }
+  .app-foot { padding-bottom: calc(74px + env(safe-area-inset-bottom)); font-size:10px; }
   .toast { bottom: calc(70px + env(safe-area-inset-bottom)); }
 
   /* ---- the middle: less frame, more content ---- */
@@ -892,10 +884,10 @@ td.n.neg{color:var(--red);font-weight:650}
 .mdl { background: var(--ash-surface-card); border: 1px solid var(--line); border-radius: var(--ash-radius-lg);
   box-shadow: 0 18px 48px rgba(16,24,40,.22); width: 100%; max-width: 420px;
   max-height: calc(100vh - 32px); overflow: auto; }
-.mdl h3 { margin: 0; padding: 14px 16px 10px; font-size: 15px; }
+.mdl h3 { margin: 0; padding: 14px 16px 10px; font-size:14px; }
 .mdl .mdl-body { padding: 0 16px 8px; }
-.mdl .mdl-body label { display: block; margin: 0 0 10px; font-size: 12px;
-  letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.mdl .mdl-body label { display: block; margin: 0 0 10px; font-size:12px;
+  letter-spacing: .04em; color: var(--muted); }
 .mdl .mdl-body label input { display: block; width: 100%; margin-top: 4px;
   text-transform: none; letter-spacing: normal; }
 .mdl .mdl-foot { display: flex; gap: 8px; padding: 10px 16px 14px; }
@@ -925,7 +917,7 @@ td.n.neg{color:var(--red);font-weight:650}
      and the buttons sat hard against the Total value box with nothing between
      them. :first-child is what makes it the heading and not the buttons. */
   #pane-place .pb-card > .bar:first-child { margin: 0 0 8px !important; }
-  #pane-place .sec { font-size: 14px; }
+  #pane-place .sec { font-size:14px; }
 
   /* 7px here was the whole complaint: on a desk monitor the form wraps to two or
      three lines and 7px between them read as no gap at all. 14px is the base
@@ -933,14 +925,14 @@ td.n.neg{color:var(--red);font-weight:650}
      stopped every cell from carrying its own slack. */
   #pane-place .pb-row { gap: 14px 10px; }
   #pane-place .pb-row .f { row-gap: 3px; }
-  #pane-place .pb-row .f .k { font-size: 9.5px; letter-spacing: .09em; }
+  #pane-place .pb-row .f .k { font-size:10px; letter-spacing: .09em; }
   #pane-place .pb-row .f select,
-  #pane-place .pb-row .f input { font-size: 12.5px; padding: 5px 8px; height: 30px; }
+  #pane-place .pb-row .f input { font-size:12px; padding: 5px 8px; height: 30px; }
 
   /* The hints are the biggest single cost: seven of them, each its own line. They
      stay for the fields where the number has a rule — quantity, price, exchange —
      and go where they only restated the label. */
-  #pane-place .pb-row .f .fh { font-size: 10.5px; line-height: 1.35; }
+  #pane-place .pb-row .f .fh { font-size:10px; line-height: 1.35; }
   #pane-place .pb-row .f #pbUccHint { display: none; }
   /* ...except when it is carrying the reason the UCC is refused, or the reason
      the client cannot bid. Compaction hides the hints to fit the form on one
@@ -952,20 +944,20 @@ td.n.neg{color:var(--red);font-weight:650}
      different gaps down one short form is what reads as "no proper gaps". */
   #pane-place .pb-total { margin-top: 12px; padding: 6px 10px; display: flex;
     align-items: baseline; gap: 10px; }
-  #pane-place .pb-total .k { font-size: 9px; }
-  #pane-place .pb-total .v { font-size: 16px; }
-  #pane-place .pb-total .fh { margin: 0; font-size: 10px; }
+  #pane-place .pb-total .k { font-size:10px; }
+  #pane-place .pb-total .v { font-size:16px; }
+  #pane-place .pb-total .fh { margin: 0; font-size:10px; }
 
   #pane-place .pb-actions { gap: 6px 8px; margin: 12px 0 0; }
-  #pane-place .pb-actions .btn { padding: 6px 12px; font-size: 12.5px; }
-  #pane-place .pb-actions .fh { font-size: 10.5px; }
+  #pane-place .pb-actions .btn { padding: 6px 12px; font-size:12px; }
+  #pane-place .pb-actions .fh { font-size:10px; }
 
   /* The panels on the right are consulted while the left is filled in, so they
      have to fit beside it rather than run past it. */
   #pane-place .place-side .card { padding: 10px 12px; }
-  #pane-place .place-side .sec { font-size: 11px; margin-bottom: 6px; }
-  #pane-place .place-side .pairs .k { font-size: 9px; }
-  #pane-place .place-side .pairs .v { font-size: 12px; }
+  #pane-place .place-side .sec { font-size:10px; margin-bottom: 6px; }
+  #pane-place .place-side .pairs .k { font-size:10px; }
+  #pane-place .place-side .pairs .v { font-size:12px; }
   #pane-place .place-side td,
-  #pane-place .place-side th { padding: 4px 8px; font-size: 11.5px; }
+  #pane-place .place-side th { padding: 4px 8px; font-size:12px; }
 }

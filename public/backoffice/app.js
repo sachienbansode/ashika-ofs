@@ -4035,11 +4035,11 @@ async function loadSettings() {
             (r.kind === 'time' ? ' placeholder="15:15"' : '') + ' style="width:100%">';
         }
         return '<tr>' +
-          '<td><b>' + esc(r.label) + '</b><br><span class="m" style="font-size:11px;color:var(--muted)">' +
+          '<td><b>' + esc(r.label) + '</b><br><span class="m" style="font-size:10px;color:var(--muted)">' +
             esc(r.key) + '</span></td>' +
           '<td>' + input + '</td>' +
           '<td><button class="mini" data-grant="ofs-masters" data-save="' + esc(r.key) + '">Save</button></td>' +
-          '<td style="white-space:normal;font-size:11.5px;color:var(--muted);max-width:380px">' +
+          '<td style="white-space:normal;font-size:12px;color:var(--muted);max-width:380px">' +
             esc(r.hint) + '</td>' +
         '</tr>';
       }).join('') + '</tbody>';
@@ -4393,9 +4393,9 @@ function issueTermsHtml(d) {
       (m.lot != null ? f('Lot', num(m.lot, 0)) : '') +
       f('Issue qty', num(i.issue_qty, 0)) +
       f('Reserved for retail', num(i.retail_qty, 0)) +
-      f('HNI window', '<span class="m" style="font-size:11.5px">' + esc(dt(i.hni_open)) +
+      f('HNI window', '<span class="m" style="font-size:12px">' + esc(dt(i.hni_open)) +
         ' → ' + esc(dt(i.hni_close)) + '</span>') +
-      f('Retail window', '<span class="m" style="font-size:11.5px">' + esc(dt(i.ret_open)) +
+      f('Retail window', '<span class="m" style="font-size:12px">' + esc(dt(i.ret_open)) +
         ' → ' + esc(dt(i.ret_close)) + '</span>') +
       (m.cutoff_flag === undefined ? ''
         : f('Cut-off bids', m.cutoff_flag === false ? 'Not allowed' : 'Allowed (Retail only)')) +
@@ -4484,7 +4484,7 @@ function issueTablesHtml(d) {
 
 function issueHeadHtml(d, opts) {
   var i = d.issue;
-  return '<div class="bar"><b style="font-size:15px">' + esc(i.symbol) + '</b>' +
+  return '<div class="bar"><b style="font-size:14px">' + esc(i.symbol) + '</b>' +
     '<span style="color:var(--muted)">' + esc(i.company || '') + '</span>' +
     '<span class="tag">' + esc(exchLabel(i.exchange)) + '</span>' +
     (i.archived_at ? '<span class="chip closed">Archived ' + dt(i.archived_at) +

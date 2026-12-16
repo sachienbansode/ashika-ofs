@@ -23,13 +23,9 @@
    system stack, which is why the stack is still there behind Poppins.
    ========================================================================== */
 
-/* ---------- Poppins 300 / 400 / 500 / 600 / 700, self-hosted ---------- */
-@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-300-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-ext-300-normal.woff2') format('woff2');
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* ---------- Poppins 400 + 500, self-hosted ----------
+   Those are the only two weights the design review allows, so they are the
+   only two faces shipped: nothing can quietly render at 300 or 600. */
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;
   src:url('/shared/fonts/poppins-latin-400-normal.woff2') format('woff2');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -41,18 +37,6 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;
   src:url('/shared/fonts/poppins-latin-ext-500-normal.woff2') format('woff2');
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-600-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-ext-600-normal.woff2') format('woff2');
-  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-700-normal.woff2') format('woff2');
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;
-  src:url('/shared/fonts/poppins-latin-ext-700-normal.woff2') format('woff2');
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
@@ -179,8 +163,11 @@
   /* --- type --- */
   --ash-font:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --ash-font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
-  --ash-fw-light:300; --ash-fw-regular:400; --ash-fw-medium:500;
-  --ash-fw-semibold:600; --ash-fw-bold:700;
+  --ash-fw-regular:400; --ash-fw-medium:500;    /* the only two weights, and the only two faces */
+  --ash-fs-16:16px;  /* page and card titles                         */
+  --ash-fs-14:14px;  /* rule titles, names, key values, empty states */
+  --ash-fs-12:12px;  /* body, labels, buttons, tabs, meta lines      */
+  --ash-fs-10:10px;  /* overline, chips, timestamps, footer          */
   --ash-track-heading:-0.02em;   /* −2% on every display/heading style */
   --ash-track-overline:0.12em;
 
@@ -215,7 +202,7 @@
 html,body{margin:0;padding:0}
 body{
   font-family:var(--ash-font);
-  font-weight:var(--ash-fw-light);
+  font-weight:var(--ash-fw-regular);
   /* gradient-wash: the design system's quiet section wash, fixed so the page
      reads as one surface however far it scrolls. */
   background:var(--ash-cyan-tint-2);
@@ -230,7 +217,9 @@ body{
 .num,input[type=number],.mono,.m{font-family:var(--ash-font-mono);font-variant-numeric:tabular-nums}
 h1,h2,h3,h4{margin:0;font-weight:var(--ash-fw-medium);letter-spacing:var(--ash-track-heading);
   line-height:1.1;color:var(--ash-text-heading)}
-strong,b{font-weight:var(--ash-fw-medium);color:var(--ash-text-strong)}
+/* Anything a browser would render bold by default is pinned to Medium, so
+   nothing is synthesised now that the 600 and 700 faces are gone. */
+strong,b,th,optgroup{font-weight:var(--ash-fw-medium);color:var(--ash-text-strong)}
 button{font-family:inherit;cursor:pointer}
 /* Checkbox, radio and range: every selected state is action-accent green. */
 input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--ash-action-accent)}
@@ -249,17 +238,17 @@ a{color:var(--ash-text-link)}
 /* Clear space of half the symbol height on all sides, per the logo rules. */
 .brand img{height:38px;width:auto;display:block;padding:0 2px}
 .brand .rule{width:1px;height:30px;background:var(--ash-border-subtle)}
-.brand .tag{font-size:11px;font-weight:var(--ash-fw-semibold);color:var(--ash-brand-green);
+.brand .tag{font-size:10px;font-weight:var(--ash-fw-medium);color:var(--ash-brand-green);
   letter-spacing:var(--ash-track-overline);text-transform:uppercase}
-.brand .tag small{display:block;font-size:10.5px;font-weight:var(--ash-fw-light);color:var(--ash-text-secondary);
+.brand .tag small{display:block;font-size:10px;font-weight:var(--ash-fw-regular);color:var(--ash-text-secondary);
   letter-spacing:.02em;text-transform:none;margin-top:2px}
 .who{display:flex;align-items:center;gap:11px}
 /* Avatar: circular with initials, brand tone on a light surface. */
 .who .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   background:var(--ash-surface-brand);color:var(--ash-text-on-brand);
-  font-weight:var(--ash-fw-medium);font-size:13px;letter-spacing:.02em}
-.who .nm{font-weight:var(--ash-fw-medium);font-size:13.5px;line-height:1.25;color:var(--ash-text-strong)}
-.who .cd{font-size:11.5px;color:var(--ash-text-secondary);font-family:var(--ash-font-mono)}
+  font-weight:var(--ash-fw-medium);font-size:12px;letter-spacing:.02em}
+.who .nm{font-weight:var(--ash-fw-medium);font-size:14px;line-height:1.25;color:var(--ash-text-strong)}
+.who .cd{font-size:12px;color:var(--ash-text-secondary);font-family:var(--ash-font-mono)}
 
 /* ---------- the signature sweep ----------
  * SweepDivider. Once or twice per view, never more — it is the identity, not a
@@ -272,7 +261,7 @@ a{color:var(--ash-text-link)}
  * pill-shaped. Gains and losses never travel on colour alone — the markup
  * carries ▲ / ▼ or +/−. */
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--ash-radius-pill);
-  font-size:11px;font-weight:var(--ash-fw-medium);letter-spacing:.02em}
+  font-size:10px;font-weight:var(--ash-fw-medium);letter-spacing:.02em}
 .chip.retail{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
 .chip.hni{background:var(--ash-surface-tint-blue);color:var(--ash-brand-blue)}
 .chip.open{background:var(--ash-surface-tint-positive);color:var(--ash-text-positive)}
@@ -283,9 +272,9 @@ a{color:var(--ash-text-link)}
 .dot.live{animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .cutpill{display:flex;align-items:center;gap:8px;border-radius:var(--ash-radius-pill);padding:6px 14px;
-  font-size:11px;font-weight:var(--ash-fw-medium);background:var(--ash-surface-tint-positive);
+  font-size:var(--ash-fs-12);font-weight:var(--ash-fw-medium);background:var(--ash-surface-tint-positive);
   border:1px solid var(--ash-green-tint-1);color:var(--ash-text-positive);letter-spacing:.02em;white-space:nowrap}
-.cutpill b{font-family:var(--ash-font-mono);font-size:13.5px;letter-spacing:0;color:inherit}
+.cutpill b{font-family:var(--ash-font-mono);font-size:var(--ash-fs-12);letter-spacing:0;color:inherit}
 .cutpill.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.38);color:var(--ash-text-warning)}
 .cutpill.shut{background:var(--ash-surface-tint-negative);border-color:rgba(212,69,63,.3);color:var(--ash-text-negative)}
 
@@ -294,16 +283,27 @@ a{color:var(--ash-text-link)}
  * pill, and the active label in brand green. */
 .tabs{display:flex;gap:4px;background:var(--ash-surface-subtle);border-radius:var(--ash-radius-pill);padding:4px}
 .tabs button{border:0;background:transparent;padding:7px 15px;border-radius:var(--ash-radius-pill);
-  font-size:12.5px;font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
+  font-size:12px;font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
 .tabs button:hover{color:var(--ash-brand-blue)}
-.tabs button.on{background:var(--ash-surface-card);color:var(--ash-action-accent-active);box-shadow:var(--ash-shadow-xs)}
+.tabs button.on,
+.tabs.door button.on,
+.is-selected,
+[aria-selected="true"]{
+  background:var(--ash-action-accent);
+  color:var(--ash-text-on-brand);
+  border-color:transparent;
+  font-weight:var(--ash-fw-medium);
+  box-shadow:none;
+}
+.tabs button.on:hover,.tabs.door button.on:hover,.is-selected:hover{
+  background:var(--ash-action-accent-hover);color:var(--ash-text-on-brand)}
 
 /* ---------- buttons ----------
  * Pill-shaped. Primary blue is the workhorse; accent green marks the single most
  * important action on the view; destructive red only on a confirm step. Heights
  * follow the 36 / 44 / 52 ladder. Never two primaries side by side. */
 .btn{border:1px solid transparent;border-radius:var(--ash-radius-pill);padding:0 20px;min-height:44px;
-  font-size:13.5px;font-weight:var(--ash-fw-medium);letter-spacing:.005em;
+  font-size:14px;font-weight:var(--ash-fw-medium);letter-spacing:.005em;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.16s;white-space:nowrap}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 .btn-p{background:var(--ash-action-primary);color:var(--ash-text-on-brand);box-shadow:var(--ash-shadow-sm)}
@@ -317,10 +317,10 @@ a{color:var(--ash-text-link)}
 .btn-d{background:var(--ash-surface-card);border-color:rgba(212,69,63,.35);color:var(--ash-signal-negative)}
 .btn-d:not(:disabled):hover{background:var(--ash-surface-tint-negative)}
 .btn-sm{min-height:36px;padding:0 14px;font-size:12px}
-.btn-lg{min-height:52px;padding:0 26px;font-size:15px}
+.btn-lg{min-height:52px;padding:0 26px;font-size:14px}
 .btn-block{width:100%}
 .btn-lnk{background:none;border:0;color:var(--ash-text-link);font-weight:var(--ash-fw-medium);
-  font-size:12.5px;padding:4px 2px;min-height:0;border-radius:var(--ash-radius-xs)}
+  font-size:12px;padding:4px 2px;min-height:0;border-radius:var(--ash-radius-xs)}
 .btn-lnk:hover:not(:disabled){color:var(--ash-brand-blue);text-decoration:underline}
 .btn-lnk:disabled{color:var(--ash-text-body)}
 
@@ -329,15 +329,15 @@ a{color:var(--ash-text-link)}
 .card{background:var(--ash-surface-card);border:1px solid var(--ash-border-subtle);
   border-radius:var(--ash-radius-lg);box-shadow:var(--ash-shadow-sm)}
 .card-h{padding:15px 18px;border-bottom:1px solid var(--ash-border-subtle);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.card-h h3{font-size:14.5px}
-.card-h .sub{font-size:11.5px;color:var(--ash-text-body);font-weight:var(--ash-fw-light)}
+.card-h h3{font-size:var(--ash-fs-16)}
+.card-h .sub{font-size:12px;color:var(--ash-text-body);font-weight:var(--ash-fw-regular)}
 .card-b{padding:18px}
 /* Overline: 11px SemiBold, +12% tracking, uppercase, in brand green. */
-.eyebrow{font-size:11px;font-weight:var(--ash-fw-semibold);letter-spacing:var(--ash-track-overline);
+.eyebrow{font-size:10px;font-weight:var(--ash-fw-medium);letter-spacing:var(--ash-track-overline);
   text-transform:uppercase;color:var(--ash-brand-green)}
 /* Inputs keep their label visible above the field. */
-label.fl{display:block;font-size:11.5px;font-weight:var(--ash-fw-medium);letter-spacing:.04em;
-  text-transform:uppercase;color:var(--ash-text-body);margin-bottom:6px}
+label.fl{display:block;font-size:var(--ash-fs-12);font-weight:var(--ash-fw-regular);letter-spacing:0;
+  color:var(--ash-text-body);margin-bottom:6px}
 .inp{width:100%;padding:11px 13px;border:1px solid var(--ash-border-default);border-radius:var(--ash-radius-sm);
   background:var(--ash-surface-card);font-family:inherit;font-weight:var(--ash-fw-regular);font-size:14px;
   color:var(--ash-text-strong);transition:.15s;outline:none}
@@ -346,7 +346,7 @@ label.fl{display:block;font-size:11.5px;font-weight:var(--ash-fw-medium);letter-
 /* Focus shows the cyan focus ring. */
 .inp:focus{border-color:var(--ash-focus-ring);box-shadow:0 0 0 3px rgba(37,182,209,.22)}
 .inp:disabled{background:var(--ash-surface-raised);color:var(--ash-text-body);cursor:not-allowed}
-.inp.big{font-size:18px;font-weight:var(--ash-fw-medium);letter-spacing:.09em;font-family:var(--ash-font-mono)}
+.inp.big{font-size:16px;font-weight:var(--ash-fw-medium);letter-spacing:.09em;font-family:var(--ash-font-mono)}
 /* An error replaces the helper text and turns the border signal-negative. */
 .inp.err{border-color:var(--ash-signal-negative);box-shadow:0 0 0 3px rgba(212,69,63,.14)}
 select.inp{appearance:none;padding-right:32px;
@@ -356,21 +356,31 @@ select.inp{appearance:none;padding-right:32px;
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .row2>*,.row3>*{min-width:0}
-.hint{font-size:11.5px;color:var(--ash-text-body);margin-top:6px;overflow-wrap:anywhere}
+.hint{font-size:12px;color:var(--ash-text-body);margin-top:6px;overflow-wrap:anywhere}
 .hint.bad{color:var(--ash-text-negative);font-weight:var(--ash-fw-regular)}
 .hint.good{color:var(--ash-text-positive);font-weight:var(--ash-fw-regular)}
-/* Alert banner: tinted surface, matching rule, no coloured side bar. */
-.note{font-size:11.5px;color:var(--ash-text-body);background:var(--ash-surface-subtle);
-  border:1px solid var(--ash-border-subtle);border-radius:var(--ash-radius-md);padding:10px 13px;line-height:1.6}
+/* Alert banner. Anything that explains or warns is amber and carries an icon;
+   only an outcome — done, or failed — earns green or red. */
+.note{position:relative;font-size:var(--ash-fs-12);font-weight:var(--ash-fw-regular);
+  color:var(--ash-text-warning);background:var(--ash-surface-tint-warning);
+  border:1px solid rgba(232,161,58,.3);border-radius:var(--ash-radius-md);
+  padding:10px 13px;line-height:1.6;text-indent:22px}
+.note>*{text-indent:0}
+.note::before{content:'';float:left;width:14px;height:14px;margin:3px 0 0 -21px;
+  background:no-repeat center/14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 7.6v.2'/%3E%3C/svg%3E")}
 .note.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.3);color:var(--ash-text-warning)}
+.note.warn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E")}
 .note.bad{background:var(--ash-surface-tint-negative);border-color:rgba(212,69,63,.25);color:var(--ash-text-negative)}
+.note.bad::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3302B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9l-6 6M9 9l6 6'/%3E%3C/svg%3E")}
 .note.good{background:var(--ash-surface-tint-positive);border-color:var(--ash-green-tint-1);color:var(--ash-text-positive)}
+.note.good::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007A48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.note.hide{display:none}
 
 /* ---------- tables ---------- */
 .tw{overflow-x:auto}
-table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-table.tbl th{text-align:left;padding:9px 12px;font-size:10px;font-weight:var(--ash-fw-semibold);
-  letter-spacing:var(--ash-track-overline);text-transform:uppercase;color:var(--ash-text-body);
+table.tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.tbl th{text-align:left;padding:9px 12px;font-size:10px;font-weight:var(--ash-fw-medium);
+  letter-spacing:var(--ash-track-overline);color:var(--ash-text-body);
   border-bottom:1px solid var(--ash-border-subtle);white-space:nowrap;background:var(--ash-surface-raised)}
 table.tbl td{padding:10px 12px;border-bottom:1px solid var(--ash-border-subtle);vertical-align:middle;white-space:nowrap}
 table.tbl tbody tr:hover{background:var(--ash-surface-subtle)}
@@ -382,23 +392,24 @@ table.tbl td.pos{color:var(--ash-text-positive)}
 table.tbl td.neg{color:var(--ash-text-negative)}
 table.tbl td.n,table.tbl th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
 table.tbl th.n{font-family:var(--ash-font)}
-.tbl-empty{padding:34px;text-align:center;color:var(--ash-text-body);font-size:12.5px}
+.tbl-empty{padding:34px;text-align:center;color:var(--ash-text-body);
+  font-size:var(--ash-fs-14);font-weight:var(--ash-fw-regular);line-height:1.6}
 
 /* ---------- margin meter ---------- */
 .mmeter{border:1px solid var(--ash-border-subtle);border-radius:var(--ash-radius-md);
   padding:10px 13px;margin-bottom:12px;background:var(--ash-surface-card)}
 .mmeter .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
-.mmeter .k{font-size:10px;letter-spacing:var(--ash-track-overline);text-transform:uppercase;
-  color:var(--ash-text-body);font-weight:var(--ash-fw-semibold)}
-.mmeter .v{font-family:var(--ash-font-mono);font-size:15px;font-weight:600;color:var(--ash-brand-blue)}
+.mmeter .k{font-size:10px;letter-spacing:var(--ash-track-overline);
+  color:var(--ash-text-body);font-weight:var(--ash-fw-medium)}
+.mmeter .v{font-family:var(--ash-font-mono);font-size:14px;font-weight:500;color:var(--ash-brand-blue)}
 .mmeter .track{height:7px;border-radius:var(--ash-radius-pill);background:var(--ash-surface-tint-blue);
   box-shadow:var(--ash-shadow-inset);overflow:hidden}
 .mmeter .fill{height:100%;border-radius:var(--ash-radius-pill);background:var(--ash-action-primary);
   transition:width .3s,background .3s}
 .mmeter.warn .fill{background:var(--ash-signal-warning)}
 .mmeter.over .fill{background:var(--ash-signal-negative)}
-.mmeter .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ash-text-body);margin-top:6px}
-.mmeter .foot b{font-family:var(--ash-font-mono);color:var(--ash-text-strong);font-weight:600}
+.mmeter .foot{display:flex;justify-content:space-between;font-size:10px;color:var(--ash-text-body);margin-top:6px}
+.mmeter .foot b{font-family:var(--ash-font-mono);color:var(--ash-text-strong);font-weight:500}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:9px}
@@ -413,16 +424,16 @@ table.tbl th.n{font-family:var(--ash-font)}
   border-color:rgba(212,69,63,.25)}
 .toast>div.warn{border-left-color:var(--ash-signal-warning);background:var(--ash-surface-tint-warning);
   border-color:rgba(232,161,58,.3)}
-.toast b{display:block;font-size:13px;font-weight:var(--ash-fw-medium);color:var(--ash-text-strong);
+.toast b{display:block;font-size:12px;font-weight:var(--ash-fw-medium);color:var(--ash-text-strong);
   margin-bottom:2px;padding-right:18px}
-.toast p{margin:0;font-size:11.5px;color:var(--ash-text-body)}
+.toast p{margin:0;font-size:12px;color:var(--ash-text-body)}
 .toast p+p{margin-top:5px}
 .toast p.line{color:var(--ash-text-strong);font-size:12px}
 .toast>div.ok{border-left-color:var(--green)}
 .toast>div.wide{max-width:420px}
 /* Close, not Dismiss - and a target big enough to hit without aiming. */
 .toast .tx{position:absolute;top:4px;right:6px;width:22px;height:22px;line-height:1;
-  border:0;background:none;color:var(--ash-text-body);font-size:17px;cursor:pointer;border-radius:var(--ash-radius-sm)}
+  border:0;background:none;color:var(--ash-text-body);font-size:16px;cursor:pointer;border-radius:var(--ash-radius-sm)}
 .toast .tx:hover{background:var(--ash-surface-raised);color:var(--ash-text-strong)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
@@ -458,10 +469,10 @@ table.tbl th.n{font-family:var(--ash-font)}
      add before a click, waiting to see whether a second tap was coming. */
   html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 
-  /* Two exceptions, both deliberate. The one-time-code boxes are already far
-     larger than 16px, and shrinking them to it would make the code harder to
-     read, not easier. */
-  .otpbox input, .otp { font-size: 21px !important; }
+  /* The one-time-code boxes are on the floor, not above it: the reviewed type
+     scale stops at 16px, so the code is held apart by its letter-spacing rather
+     than by being bigger than everything else. */
+  .otpbox input, .otp { font-size: 16px !important; }
 
   /* A thumb is about 9mm across. Anything it has to hit gets 44px, which is the
      figure both platforms' own guidelines settle on. */
@@ -486,7 +497,7 @@ table.tbl th.n{font-family:var(--ash-font)}
 @media (max-width: 620px) {
   table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: auto; }
   table.stack thead, table.stack tfoot { display: none; }
-  table.stack { min-width: 0 !important; font-size: 13px; }
+  table.stack { min-width: 0 !important; font-size:12px; }
   table.stack tr {
     border: 1px solid var(--ash-border-subtle); border-radius: var(--ash-radius-md);
     padding: 11px 13px; margin: 0 0 10px; background: var(--ash-surface-card);
@@ -497,13 +508,13 @@ table.tbl th.n{font-family:var(--ash-font)}
   }
   table.stack td::before {
     content: attr(data-label);
-    color: var(--ash-text-body); font-size: 11px; text-transform: uppercase;
+    color: var(--ash-text-body); font-size:10px;
     letter-spacing: .04em; flex: 0 0 auto;
   }
   /* A cell with no label is a heading or an action row: it gets the full width. */
   table.stack td:not([data-label])::before { content: none; }
   table.stack td.rowhead { display: block; padding-bottom: 7px; margin-bottom: 5px;
-    border-bottom: 1px solid var(--ash-border-subtle); font-size: 14px; }
+    border-bottom: 1px solid var(--ash-border-subtle); font-size:14px; }
   /* The row's actions, side by side and thumb-sized, rather than two full-width
      buttons on two lines. */
   table.stack td.act { display: flex; gap: 8px; padding-top: 10px; text-align: left !important; }

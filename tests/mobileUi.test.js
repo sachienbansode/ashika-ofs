@@ -78,8 +78,12 @@ test('nothing in a component stylesheet can put a control back under 16px', () =
   const block = theme.slice(theme.indexOf('@media (hover: none) and (pointer: coarse)'));
   assert.match(block, /font-size: 16px !important/,
     'without !important a component rule wins and the zoom comes back');
-  // The one-time-code boxes are deliberately larger, not smaller.
-  assert.match(block, /\.otpbox input, \.otp \{ font-size: 21px !important; \}/);
+  // The one-time-code boxes used to be the one control above the floor, at
+  // 21px. The reviewed type scale (16 / 14 / 12 / 10) has no step above 16, so
+  // they sit on the floor and are held apart by letter-spacing instead. The
+  // assertion stays, because 16px is exactly the threshold iOS zooms below:
+  // if anything ever drops this rule, the code boxes start zooming the page.
+  assert.match(block, /\.otpbox input, \.otp \{ font-size: 16px !important; \}/);
 });
 
 test('a thumb can hit everything it needs to', () => {
