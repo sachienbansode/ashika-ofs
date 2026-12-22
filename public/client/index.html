@@ -177,7 +177,7 @@
     <button class="btn btn-o btn-sm" id="signOutBtn">Sign out</button>
   </div>
 
-  <div class="tabs" style="margin-bottom:18px;display:inline-flex" id="cTabs">
+  <div class="tabs" style="display:inline-flex" id="cTabs">
     <button data-ctab="issues" class="on">Open issues</button>
     <button data-ctab="place" id="tabPlace">Place bid</button>
     <button data-ctab="bids" id="tabBids">My bids</button>
@@ -225,19 +225,17 @@
     <!-- Margin, before the bids rather than after them: it is what decides whether
          the next bid can be placed at all, and it used to be one grey line of text
          in the card header that nobody read. -->
-    <div class="card" id="marginCard" style="margin-bottom:14px">
+    <div class="card" id="marginCard">
       <div class="card-h"><h3 id="marginTitle">My margin</h3>
         <span class="sub" id="marginAt"></span></div>
       <div class="card-b"><div class="mg-grid" id="marginGrid"></div>
-        <div class="note" id="marginNote" style="margin-top:12px"></div></div>
+        <div class="note" id="marginNote"></div></div>
     </div>
 
     <div class="card">
       <div class="card-h"><h3 id="bidsTitle">My bids</h3><span class="sub" id="marginSummary"></span>
         <button class="btn btn-o btn-sm hd-act" id="bidsCsv" disabled>Download CSV</button></div>
-      <div class="card-b" style="padding-bottom:0">
-        <div class="bar"><span class="tag" id="bidsCount"></span></div>
-      </div>
+      <div class="bar" id="bidsBar"><span class="tag" id="bidsCount"></span></div>
       <div class="tw"><table class="tbl stack" id="myBidsTbl"></table></div>
       <div class="bar" id="bidsPager" style="padding:0 16px 14px"></div>
     </div>

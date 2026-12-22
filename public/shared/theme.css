@@ -281,7 +281,10 @@ a{color:var(--ash-text-link)}
 /* ---------- tabs & segmented control ----------
  * This is the design system's SegmentedControl: a tinted track with a white
  * pill, and the active label in brand green. */
-.tabs{display:flex;gap:4px;background:var(--ash-surface-subtle);border-radius:var(--ash-radius-pill);padding:4px}
+.tabs{display:flex;gap:4px;background:var(--ash-surface-subtle);border-radius:var(--ash-radius-pill);padding:4px;
+  margin-bottom:var(--ash-space-4)}
+/* Two cards stacked in one pane are 16px apart, like everything else. */
+.card+.card{margin-top:var(--ash-space-4)}
 .tabs button{border:0;background:transparent;padding:7px 15px;border-radius:var(--ash-radius-pill);
   font-size:12px;font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
 .tabs button:hover{color:var(--ash-brand-blue)}
@@ -328,7 +331,12 @@ a{color:var(--ash-text-link)}
  * Cards group related information on radius-lg with a border-subtle outline. */
 .card{background:var(--ash-surface-card);border:1px solid var(--ash-border-subtle);
   border-radius:var(--ash-radius-lg);box-shadow:var(--ash-shadow-sm)}
-.card-h{padding:15px 18px;border-bottom:1px solid var(--ash-border-subtle);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h{min-height:52px;padding:11px 18px;border-bottom:1px solid var(--ash-border-subtle);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* An action in a card header: right-aligned, and sized to the header rather
+   than the other way round. On a touch screen it keeps its 44px target. */
+.card-h .hd-act{margin-left:auto;min-height:28px;padding:0 14px;font-size:var(--ash-fs-12)}
+.card-h .hd-act:disabled{opacity:.45;cursor:not-allowed}
 .card-h h3{font-size:var(--ash-fs-16)}
 .card-h .sub{font-size:12px;color:var(--ash-text-body);font-weight:var(--ash-fw-regular)}
 .card-b{padding:18px}
@@ -364,9 +372,8 @@ select.inp{appearance:none;padding-right:32px;
 .note{position:relative;font-size:var(--ash-fs-12);font-weight:var(--ash-fw-regular);
   color:var(--ash-text-warning);background:var(--ash-surface-tint-warning);
   border:1px solid rgba(232,161,58,.3);border-radius:var(--ash-radius-md);
-  padding:10px 13px;line-height:1.6;text-indent:22px}
-.note>*{text-indent:0}
-.note::before{content:'';float:left;width:14px;height:14px;margin:3px 0 0 -21px;
+  padding:10px 14px 10px 36px;line-height:1.6}
+.note::before{content:'';position:absolute;left:14px;top:12px;width:14px;height:14px;
   background:no-repeat center/14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 7.6v.2'/%3E%3C/svg%3E")}
 .note.warn{background:var(--ash-surface-tint-warning);border-color:rgba(232,161,58,.3);color:var(--ash-text-warning)}
 .note.warn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E")}
@@ -392,7 +399,7 @@ table.tbl td.pos{color:var(--ash-text-positive)}
 table.tbl td.neg{color:var(--ash-text-negative)}
 table.tbl td.n,table.tbl th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
 table.tbl th.n{font-family:var(--ash-font)}
-.tbl-empty{padding:34px;text-align:center;color:var(--ash-text-body);
+.tbl-empty{padding:40px 24px;text-align:center;color:var(--ash-text-body);
   font-size:var(--ash-fs-14);font-weight:var(--ash-fw-regular);line-height:1.6}
 
 /* ---------- margin meter ---------- */

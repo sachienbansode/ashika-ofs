@@ -15,7 +15,7 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:va
 .who b{color:var(--ink);display:block;font-size:12px}
 
 /* ---------- tabs ---------- */
-nav.tabs{display:flex;gap:4px;padding:14px 20px 10px;background:transparent}
+nav.tabs{display:flex;gap:4px;padding:14px 20px 16px;background:transparent;margin-bottom:0}
 nav.tabs button{border:0;background:transparent;padding:8px 16px;border-radius:var(--ash-radius-pill);
   font-size:var(--ash-fs-12);font-weight:var(--ash-fw-medium);color:var(--ash-text-body);transition:.16s}
 nav.tabs button:hover{color:var(--ash-brand-blue)}
@@ -429,7 +429,7 @@ header.top{padding-left:max(20px,calc((100vw - 1560px) / 2));
    ========================================================================== */
 @media (max-width:1100px){
   main{padding:0 14px 40px}
-  nav.tabs{padding:12px 14px 8px}
+  nav.tabs{padding:12px 14px 16px}
   section.pane{padding:15px;border-radius:var(--r)}
 }
 

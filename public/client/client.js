@@ -1486,6 +1486,7 @@ async function loadBids(offset) {
     $('#bidsCount').textContent = BIDS_PAGE.total
       ? from + '–' + to + ' of ' + BIDS_PAGE.total + ' bid(s)' : '';
     $('#bidsCount').classList.toggle('hide', !BIDS_PAGE.total);
+    $('#bidsBar').classList.toggle('hide', !BIDS_PAGE.total);
     /* Nothing to download until there is a bid, and the button says so rather
        than waiting to be pressed and then complaining. */
     $('#bidsCsv').disabled = !b.length;

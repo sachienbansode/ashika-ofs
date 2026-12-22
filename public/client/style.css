@@ -178,10 +178,11 @@
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
 
-/* Download CSV lives in the card header, beside the title, and is disabled —
-   green at 45%, like every other not-yet-ready action — until a bid exists. */
-.card-h .hd-act{margin-left:auto}
-.card-h .hd-act:disabled{opacity:.45;cursor:not-allowed}
+/* The count strip above My bids. With no bids it is removed outright — an
+   empty strip was pushing the "You have not placed a bid yet" line down the
+   card instead of leaving it centred in the space. */
+#bidsBar{padding:14px 18px 0}
+#bidsBar.hide{display:none !important}
 
 /* ---- copyright line, in both footers ---- */
 .foot .copy,.copy{display:block;margin-top:7px;font-size:10px;color:var(--ash-text-muted)}
@@ -233,6 +234,7 @@
 .mg-c .v{font-size:var(--ash-fs-16);font-weight:var(--ash-fw-medium);color:var(--ash-text-strong);
   margin-top:5px;font-variant-numeric:tabular-nums}
 .mg-c .s{font-size:var(--ash-fs-12);color:var(--ash-text-body);margin-top:3px}
+.mg-grid+.note{margin-top:var(--ash-space-3)}
 .mg-c.neg .v{color:var(--red)}
 .mg-c.pos .v{color:var(--green)}
 @media (max-width:560px){ .mg-grid{grid-template-columns:1fr} }
